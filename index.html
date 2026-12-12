@@ -26,6 +26,7 @@
       --danger: #f28a8a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #111b33 0%, var(--bg) 55%);
@@ -46,7 +47,7 @@
       max-width: 1040px; margin: 0 auto;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
     }
-    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
     .brand span { color: var(--accent); }
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .tab-btn {
@@ -57,7 +58,39 @@
     .tab-btn:hover { color: var(--text); background: var(--surface); }
     .tab-btn.active {
       color: var(--accent); background: var(--accent-glow);
-      border-color: rgba(56, 189, 248, 0.35);
+      border-color: rgba(224, 181, 91, 0.45);
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        padding: 0.6rem 0.75rem;
+      }
+      .nav-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .brand img {
+        max-height: 36px;
+        width: auto;
+        max-width: 100%;
+      }
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem;
+      }
+      .tab-btn {
+        padding: 0.42rem 0.45rem;
+        font-size: 0.8rem;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     /* Main Container & Views */
@@ -256,7 +289,7 @@
     @import url("css/brand-overrides.css");
   </style>
 </head>
-<body>
+<body id="top">
 
   <!-- TOP NAVIGATION -->
   <nav>
@@ -417,6 +450,51 @@
         </div>
       </div>
 
+      <!-- About Living a Leading Life & Contact / Speaking Inquiry -->
+      <div class="home-panel" style="margin-top: 2rem;">
+        <div class="section-header" style="margin-bottom: 0.75rem;">
+          <div>
+            <span class="badge">ABOUT & INQUIRIES</span>
+            <h2>About Living a Leading Life & Speaking</h2>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div>
+              <span class="badge">MINISTRY & MISSION</span>
+              <h3>Living a Leading Life</h3>
+              <p>Founded by Obayan Emmanuel Olu, Living a Leading Life centers on Faith, Purpose, Leadership, and Transformation—sharing practical scripture devotionals, books, digital tools, and broadcasts via YouTube (@ObayanEmmanuelOlu) and Mixlr (School of Personal Transformation).</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-outline" href="https://www.youtube.com/@ObayanEmmanuelOlu" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+              <a class="btn btn-outline" href="https://school-of-personal-transformation.mixlr.com/" target="_blank" rel="noopener noreferrer">Mixlr Broadcasts</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="badge">SPEAKING & CONTACT</span>
+              <h3>Invite Emmanuel or Send a Message</h3>
+              <p>Reach out for speaking engagements, leadership sessions, ministry collaborations, or general inquiries.</p>
+              <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                <input type="hidden" name="access_key" value="19bf597a-0584-4db3-9f6e-6fee539eff7a" />
+                <input type="hidden" name="subject" value="New Speaking or Contact Inquiry — Living a Leading Life" />
+                <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+                <input class="tool-input" type="text" name="name" placeholder="Your name" required />
+                <input class="tool-input" type="email" name="email" placeholder="Your email (you@example.com)" required />
+                <input class="tool-input" type="text" name="topic" placeholder="Inquiry type (e.g., Speaking, Leadership, Books)" />
+                <textarea class="tool-input" name="message" rows="3" placeholder="Share event details, dates, or your message..." style="resize: vertical;" required></textarea>
+                <div class="btn-row" style="margin-top: 0.25rem;">
+                  <button id="inquiry-submit-btn" class="btn" type="submit">Send Inquiry</button>
+                </div>
+                <div id="inquiry-status" style="font-size: 0.85rem; color: var(--muted);"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Newsletter Capture: Web3Forms (Primary) + Substack (Alternative) -->
       <div class="newsletter">
         <div style="flex: 1; min-width: 240px;">
@@ -453,23 +531,49 @@
       <div class="grid">
         <div class="card">
           <div>
-            <span class="badge">AUTHOR PAGE</span>
-            <h3>Obayan Emmanuel Olu on Amazon</h3>
-            <p>Browse print and Kindle titles from your official Amazon Author page.</p>
+            <span class="badge">AMAZON AUTHOR</span>
+            <h3>Published Books by Obayan Emmanuel Olu</h3>
+            <p>Explore print and Kindle books focused on faith, purpose discovery, intentional leadership, and personal transformation.</p>
           </div>
           <div class="btn-row">
-            <a class="btn" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">Visit Amazon Author</a>
+            <a class="btn" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">Browse Amazon Author</a>
+            <button class="btn btn-outline" onclick="askGremAboutCatalog('books')">Ask Grem-ai About Books</button>
           </div>
         </div>
 
         <div class="card">
           <div>
-            <span class="badge">DIGITAL STOREFRONT</span>
-            <h3>Selar Digital Products & Guides</h3>
-            <p>Access digital products, guides, and creative resources directly through Selar.</p>
+            <span class="badge">SELAR STOREFRONT</span>
+            <h3>Digital Workbooks, Guides & Tools</h3>
+            <p>Download practical workbooks, leadership templates, and personal transformation guides directly from Selar.</p>
           </div>
           <div class="btn-row">
             <a class="btn" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">Visit Selar Store</a>
+            <button class="btn btn-outline" onclick="askGremAboutCatalog('selar')">Ask Grem-ai About Resources</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">FAITH & PURPOSE SERIES</span>
+            <h3>Purpose & Personal Transformation Guides</h3>
+            <p>Actionable frameworks for clarifying life purpose, building consistent spiritual habits, and leading with conviction.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">View on Amazon</a>
+            <a class="btn btn-outline" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">View on Selar</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">LEADERSHIP & GROWTH</span>
+            <h3>Leadership Principles & Study Notes</h3>
+            <p>Companion study notes and leadership teachings aligned with the School of Personal Transformation broadcasts.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">Get on Selar</a>
+            <a class="btn btn-outline" href="https://school-of-personal-transformation.mixlr.com/" target="_blank" rel="noopener noreferrer">Listen on Mixlr</a>
           </div>
         </div>
       </div>
@@ -575,6 +679,7 @@
         <div class="chat-header">
           <strong>🤖 Grem-ai</strong>
           <div class="chat-actions">
+            <button id="toggle-search-btn" class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="toggleWebSearch()">🌐 Web Search: OFF</button>
             <button id="toggle-voice-btn" class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="toggleVoiceReply()">🔊 Voice Reply: OFF</button>
             <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="toggleMemoryPanel()">📖 Local KB & Memory</button>
             <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="clearChat()">Clear Chat</button>
@@ -621,9 +726,8 @@
     const STORAGE_MEMORY_KEY = "grem_ai_local_kb_v1";
     const STORAGE_POSTS_KEY = "grem_ai_devotional_posts_v1";
 
-    // Web research stays OFF by default to protect free-tier quota
-    const WEB_SEARCH_ENABLED = false;
-
+    // Web Search toggle (OFF by default to save free-tier quota; visitors can switch ON anytime)
+    let webSearchEnabled = false;
     let voiceReplyEnabled = false;
     let chatHistory = [];
     let devotionalPosts = [];
@@ -781,6 +885,15 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
       sendChat();
     }
 
+    function askGremAboutCatalog(category) {
+      const gremTabBtn = document.querySelectorAll(".tab-btn")[4];
+      switchTab("grem-ai", gremTabBtn);
+      const query = category === "selar"
+        ? "What digital workbooks, guides, and resources are available on Obayan Emmanuel Olu's Selar store?"
+        : "What books has Obayan Emmanuel Olu published on Amazon Author, and what themes do they cover?";
+      sendStarterPrompt(query);
+    }
+
     function switchTab(tabName, btnElement) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -797,6 +910,21 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
       const el = document.getElementById('grem-status');
       el.innerText = text;
       el.style.color = isError ? '#f87171' : '#38bdf8';
+    }
+
+    // Web Search Toggle in Grem-ai Header
+    function toggleWebSearch() {
+      webSearchEnabled = !webSearchEnabled;
+      const btn = document.getElementById("toggle-search-btn");
+      if (btn) {
+        btn.innerText = webSearchEnabled ? "🌐 Web Search: ON" : "🌐 Web Search: OFF";
+        btn.className = webSearchEnabled ? "btn btn-active-toggle" : "btn btn-outline";
+      }
+      setGremStatus(
+        webSearchEnabled
+          ? "Status: Live Google Search Grounding ON (uses web results + Shared KB)"
+          : "Status: Web Search OFF (using Shared KB + Local KB & Page Context)"
+      );
     }
 
     // Automated Desktop-Style Bible Verse & Full Bible Versions
@@ -1210,7 +1338,7 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
       const box = document.getElementById('chat-messages');
       box.innerHTML = "";
       if (chatHistory.length === 0) {
-        box.innerHTML = `<div class="msg ai">Hello! I'm Grem-ai for Living a Leading Life. Tap one of the starter prompts below, open 📖 Local KB & Memory, or tap 🎤 to speak.</div>`;
+        box.innerHTML = `<div class="msg ai">Hello! I'm Grem-ai for Living a Leading Life. Tap one of the starter prompts below, toggle 🌐 Web Search if needed, open 📖 Local KB & Memory, or tap 🎤 to speak.</div>`;
         return;
       }
       for (const item of chatHistory) {
@@ -1224,7 +1352,7 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
     }
 
     async function callGremWorker(payload) {
-      const useSearch = typeof payload.useSearch === "boolean" ? payload.useSearch : WEB_SEARCH_ENABLED;
+      const useSearch = typeof payload.useSearch === "boolean" ? payload.useSearch : webSearchEnabled;
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1268,7 +1396,7 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
         const data = await callGremWorker({
           contents: geminiContents,
           systemInstruction: buildSystemInstruction({ userText: text }),
-          useSearch: WEB_SEARCH_ENABLED,
+          useSearch: webSearchEnabled,
         });
 
         let finalReply = data.reply;
@@ -1285,7 +1413,11 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
         });
         saveHistory();
         renderChatHistory();
-        setGremStatus("Status: Connected (Grounded Mode + Shared KB + Page Context active)");
+        setGremStatus(
+          webSearchEnabled
+            ? "Status: Connected (Grounded Mode + Live Web Search + Shared KB)"
+            : "Status: Connected (Grounded Mode + Shared KB + Page Context active)"
+        );
         speakText(data.reply);
       } catch (err) {
         console.error(err);
@@ -1329,6 +1461,60 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
         output.innerText = `Hook Generator error: ${err.message}`;
       }
     }
+
+    // Error-handled Ajax submission for Speaking & Contact inquiry form
+    (function setupInquiryForm() {
+      const form = document.getElementById("inquiry-form");
+      const statusEl = document.getElementById("inquiry-status");
+      const btnEl = document.getElementById("inquiry-submit-btn");
+      if (!form || !statusEl || !btnEl) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const keyInput = form.querySelector('input[name="access_key"]');
+        const accessKey = (keyInput?.value || "").trim();
+
+        if (!accessKey) {
+          statusEl.style.color = "#f87171";
+          statusEl.innerText = "Setup needed: Web3Forms access key is missing.";
+          return;
+        }
+
+        btnEl.disabled = true;
+        btnEl.innerText = "Sending...";
+        statusEl.style.color = "#9ca3af";
+        statusEl.innerText = "Sending your inquiry...";
+
+        try {
+          const formData = new FormData(form);
+          const payload = Object.fromEntries(formData.entries());
+
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success) {
+            statusEl.style.color = "#34d399";
+            statusEl.innerText = "Inquiry sent! Thank you for reaching out.";
+            form.reset();
+          } else {
+            throw new Error(data.message || `Submission failed (HTTP ${res.status})`);
+          }
+        } catch (err) {
+          statusEl.style.color = "#f87171";
+          statusEl.innerText = `Could not send inquiry: ${err.message}`;
+        } finally {
+          btnEl.disabled = false;
+          btnEl.innerText = "Send Inquiry";
+        }
+      });
+    })();
 
     // Error-handled Ajax submission for Web3Forms newsletter form
     (function setupNewsletterForm() {
