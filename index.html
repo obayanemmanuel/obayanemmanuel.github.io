@@ -315,23 +315,48 @@
         </div>
       </div>
 
-      <!-- Daily Bible Verse, Devotionals & Inspirational Posts -->
+      <!-- Automated Desktop-Style Bible Verse & Full Bible Versions -->
       <div class="home-panel">
-        <div class="section-header" style="margin-bottom: 0.5rem;">
+        <div class="section-header" style="margin-bottom: 0.75rem;">
           <div>
-            <span class="badge">OPEN SCRIPTURE & DEVOTIONALS</span>
-            <h2>Daily Bible Verse & Inspirational Feed</h2>
+            <span class="badge">AUTOMATED SCRIPTURE & FULL BIBLE READER</span>
+            <h2>Daily Bible Verse & Full Bible Versions</h2>
           </div>
           <div class="btn-row">
-            <input id="verse-lookup-input" class="tool-input" style="max-width: 190px;" type="text" placeholder="e.g., Psalm 23:1 or John 3:16" onkeydown="if(event.key==='Enter') loadBibleVerse()" />
-            <button class="btn btn-outline" onclick="loadBibleVerse()">Fetch Verse</button>
-            <button class="btn btn-outline" onclick="loadRandomVerse()">Random Verse</button>
+            <select id="bible-version-select" class="tool-input" style="max-width: 215px;" onchange="onBibleVersionChange()">
+              <option value="web">World English Bible (WEB)</option>
+              <option value="kjv">King James Version (KJV)</option>
+              <option value="asv">American Standard (ASV)</option>
+              <option value="darby">Darby Bible (DARBY)</option>
+              <option value="ylt">Young's Literal (YLT)</option>
+              <option value="dra">Douay-Rheims (DRA)</option>
+            </select>
+            <input id="verse-lookup-input" class="tool-input" style="max-width: 195px;" type="text" placeholder="Verse or chapter (e.g. Psalm 23)" onkeydown="if(event.key==='Enter') loadBibleVerse()" />
+            <button class="btn btn-outline" onclick="loadBibleVerse()">Read</button>
           </div>
         </div>
 
         <div class="verse-box">
-          <div id="daily-verse-ref" class="verse-ref">Loading scripture...</div>
-          <div id="daily-verse-text" style="color: var(--text); font-size: 0.98rem;">Fetching from free open Bible API...</div>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.45rem;">
+            <div id="daily-verse-ref" class="verse-ref" style="margin-bottom: 0;">Loading scripture...</div>
+            <span id="auto-verse-badge" style="font-size: 0.76rem; color: var(--muted);">Auto-Rotate: ON (30s)</span>
+          </div>
+          <div id="daily-verse-text" style="color: var(--text); font-size: 0.98rem; max-height: 280px; overflow-y: auto; white-space: pre-wrap;">Fetching from free open Bible API...</div>
+
+          <div class="btn-row" style="margin-top: 0.85rem;">
+            <button class="btn btn-outline" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="prevAutoVerse()">← Prev</button>
+            <button class="btn btn-outline" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="nextAutoVerse()">Next →</button>
+            <button class="btn btn-outline" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="loadRandomVerse()">Random</button>
+            <button class="btn btn-outline" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="readCurrentFullChapter()">📖 Full Chapter</button>
+            <button id="toggle-auto-verse-btn" class="btn btn-active-toggle" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="toggleAutoVerse()">⏸ Pause Auto</button>
+            <select id="auto-interval-select" class="tool-input" style="max-width: 120px; padding: 0.35rem 0.55rem; font-size: 0.8rem;" onchange="restartAutoVerseTimer()">
+              <option value="15000">Every 15s</option>
+              <option value="30000" selected>Every 30s</option>
+              <option value="60000">Every 1 min</option>
+              <option value="300000">Every 5 min</option>
+            </select>
+            <button class="btn btn-outline" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;" onclick="copyCurrentVerse()">Copy</button>
+          </div>
         </div>
 
         <h3 style="margin-bottom: 0.25rem;">Create a Devotional or Inspirational Post</h3>
@@ -590,9 +615,7 @@
       </div>
       <div id="modal-body" class="modal-body"></div>
     </div>
-  </div>
-
-  <script>
+  </div><script>
     const WORKER_URL = "https://grem-ai.obayanemmanuel0.workers.dev";
     const STORAGE_HISTORY_KEY = "grem_ai_chat_history_v3";
     const STORAGE_MEMORY_KEY = "grem_ai_local_kb_v1";
@@ -615,8 +638,50 @@
       "Isaiah 41:10",
       "Philippians 4:6-7",
       "Romans 8:28",
-      "Matthew 11:28"
+      "Matthew 11:28",
+      "Jeremiah 29:11",
+      "Psalm 46:1",
+      "2 Timothy 1:7",
+      "Isaiah 40:31",
+      "John 3:16"
     ];
+
+    // Paraphrased theme summaries used only when the external Bible API is slow or unreachable
+    const FALLBACK_VERSE_SUMMARIES = {
+      "Psalm 23:1": {
+        reference: "Psalm 23:1 (Summary Fallback)",
+        summary: "Highlights steady guidance, provision, and care from a faithful shepherd so you do not lack what you need."
+      },
+      "Proverbs 3:5-6": {
+        reference: "Proverbs 3:5-6 (Summary Fallback)",
+        summary: "Encourages trusting God wholeheartedly rather than relying solely on limited personal understanding, inviting clear direction along your path."
+      },
+      "Joshua 1:9": {
+        reference: "Joshua 1:9 (Summary Fallback)",
+        summary: "Calls for courage and strength in transition, grounded in the assurance of God's presence wherever you go."
+      },
+      "Isaiah 41:10": {
+        reference: "Isaiah 41:10 (Summary Fallback)",
+        summary: "Reassures against fear and discouragement with promises of strengthening help, support, and steadiness."
+      },
+      "Philippians 4:6-7": {
+        reference: "Philippians 4:6-7 (Summary Fallback)",
+        summary: "Points toward bringing anxieties to God in prayer with gratitude, opening the door to a deep, guarding peace."
+      },
+      "Romans 8:28": {
+        reference: "Romans 8:28 (Summary Fallback)",
+        summary: "Affirms that God can weave even difficult circumstances together for good for those who love Him and walk in His purpose."
+      },
+      "Matthew 11:28": {
+        reference: "Matthew 11:28 (Summary Fallback)",
+        summary: "Offers an invitation to those who feel worn down or burdened to come and find rest and renewal."
+      }
+    };
+
+    let currentVerseIndex = 0;
+    let currentVerseRef = SAMPLE_VERSES[0];
+    let autoVerseEnabled = true;
+    let autoVerseTimer = null;
 
     // Expanded Prompt Modes for Task-Specific Intelligence
     const PROMPT_MODES = {
@@ -642,7 +707,6 @@
 - Clearly label any suggested examples or frameworks as suggestions rather than existing facts from the user's manuscript.`
     };
 
-    // Expanded Grounding Persona & Anti-Hallucination Rules
     const BASE_SYSTEM_PERSONA = `You are Grem-ai, the official AI assistant for Obayan Emmanuel Olu and the Living a Leading Life brand (Faith · Purpose · Leadership · Transformation).
 
 CORE GROUNDING & ANTI-HALLUCINATION RULES:
@@ -668,7 +732,6 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
       return "chat";
     }
 
-    // Load shared assets/knowledge.json for all visitors
     async function loadSharedKnowledge() {
       try {
         const res = await fetch("assets/knowledge.json", { cache: "no-cache" });
@@ -681,7 +744,6 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
       }
     }
 
-    // Capture live page context (active tab + displayed Bible verse)
     function getLivePageContext() {
       const activeTabBtn = document.querySelector(".tab-btn.active");
       const activeTab = activeTabBtn ? activeTabBtn.textContent.trim() : "Home";
@@ -737,33 +799,139 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
       el.style.color = isError ? '#f87171' : '#38bdf8';
     }
 
-    // Open Bible API (bible-api.com - free, no key required)
-    async function loadBibleVerse(customRef = null) {
-      const inputVal = (customRef || document.getElementById('verse-lookup-input').value || "Psalm 23:1").trim();
-      const refEl = document.getElementById('daily-verse-ref');
-      const textEl = document.getElementById('daily-verse-text');
+    // Automated Desktop-Style Bible Verse & Full Bible Versions
+    function getSelectedBibleVersion() {
+      return document.getElementById("bible-version-select")?.value || "web";
+    }
 
-      refEl.innerText = "Loading verse...";
-      textEl.innerText = "Fetching from free open scripture data...";
+    function updateAutoVerseUI() {
+      const btn = document.getElementById("toggle-auto-verse-btn");
+      const badge = document.getElementById("auto-verse-badge");
+      const ms = Number(document.getElementById("auto-interval-select")?.value || 30000);
+      const label = ms >= 60000 ? `${ms / 60000}m` : `${ms / 1000}s`;
+
+      if (btn) {
+        btn.innerText = autoVerseEnabled ? "⏸ Pause Auto" : "▶ Resume Auto";
+        btn.className = autoVerseEnabled ? "btn btn-active-toggle" : "btn btn-outline";
+      }
+      if (badge) {
+        badge.innerText = autoVerseEnabled ? `Auto-Rotate: ON (${label})` : "Auto-Rotate: PAUSED";
+      }
+    }
+
+    function startAutoVerseTimer() {
+      if (autoVerseTimer) clearInterval(autoVerseTimer);
+      updateAutoVerseUI();
+      if (!autoVerseEnabled) return;
+
+      const ms = Number(document.getElementById("auto-interval-select")?.value || 30000);
+      autoVerseTimer = setInterval(() => {
+        nextAutoVerse();
+      }, ms);
+    }
+
+    function restartAutoVerseTimer() {
+      startAutoVerseTimer();
+    }
+
+    function toggleAutoVerse() {
+      autoVerseEnabled = !autoVerseEnabled;
+      startAutoVerseTimer();
+    }
+
+    function nextAutoVerse() {
+      currentVerseIndex = (currentVerseIndex + 1) % SAMPLE_VERSES.length;
+      loadBibleVerse(SAMPLE_VERSES[currentVerseIndex]);
+    }
+
+    function prevAutoVerse() {
+      currentVerseIndex = (currentVerseIndex - 1 + SAMPLE_VERSES.length) % SAMPLE_VERSES.length;
+      loadBibleVerse(SAMPLE_VERSES[currentVerseIndex]);
+    }
+
+    function onBibleVersionChange() {
+      localStorage.setItem("grem_bible_version", getSelectedBibleVersion());
+      loadBibleVerse(currentVerseRef);
+    }
+
+    function readCurrentFullChapter() {
+      const chapterRef = String(currentVerseRef || "Psalm 23").split(":")[0].trim();
+      autoVerseEnabled = false;
+      startAutoVerseTimer();
+      loadBibleVerse(chapterRef);
+    }
+
+    function copyCurrentVerse() {
+      const ref = document.getElementById("daily-verse-ref")?.innerText || "";
+      const txt = document.getElementById("daily-verse-text")?.innerText || "";
+      navigator.clipboard?.writeText(`${ref}\n\n${txt}`);
+    }
+
+    function getFallbackVerse(lookupRef) {
+      const normalized = String(lookupRef || "").trim().toLowerCase();
+      const matchedKey = Object.keys(FALLBACK_VERSE_SUMMARIES).find(
+        (key) => key.toLowerCase() === normalized
+      );
+
+      if (matchedKey) {
+        return FALLBACK_VERSE_SUMMARIES[matchedKey];
+      }
+
+      const displayRef = String(lookupRef || "Scripture Reflection").trim();
+      return {
+        reference: `${displayRef} (Offline Summary Fallback)`,
+        summary: `Reflect on ${displayRef} through the lenses of faith, purpose, leadership, and personal transformation while the external scripture service is unavailable.`
+      };
+    }
+
+    async function loadBibleVerse(customRef = null) {
+      const inputEl = document.getElementById("verse-lookup-input");
+      const inputVal = (customRef || inputEl?.value || currentVerseRef || "Psalm 23:1").trim();
+      const version = getSelectedBibleVersion();
+      const refEl = document.getElementById("daily-verse-ref");
+      const textEl = document.getElementById("daily-verse-text");
+
+      currentVerseRef = inputVal;
+      refEl.innerText = "Loading scripture...";
+      textEl.innerText = "Fetching from free open Bible API...";
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
 
       try {
         const encoded = encodeURIComponent(inputVal);
-        const res = await fetch(`https://bible-api.com/${encoded}?translation=web`);
+        const res = await fetch(`https://bible-api.com/${encoded}?translation=${encodeURIComponent(version)}`, {
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
         const data = await res.json();
         if (!res.ok || !data.text) {
-          throw new Error(data.error || "Could not find that verse reference.");
+          throw new Error(data.error || "Could not find that verse or chapter.");
         }
-        refEl.innerText = `${data.reference} (${data.translation_name || "World English Bible"})`;
-        textEl.innerText = `"${data.text.trim()}"`;
-      } catch (err) {
-        refEl.innerText = "Verse Lookup Notice";
-        textEl.innerText = `Couldn't load "${inputVal}" (${err.message}). Try a reference like "Psalm 23:1" or "Proverbs 3:5-6".`;
+
+        refEl.innerText = `${data.reference} (${data.translation_name || version.toUpperCase()})`;
+
+        if (Array.isArray(data.verses) && data.verses.length > 1) {
+          textEl.innerText = data.verses
+            .map((v) => `${v.verse}. ${String(v.text || "").trim()}`)
+            .join("\n\n");
+        } else {
+          textEl.innerText = `"${data.text.trim()}"`;
+        }
+      } catch (_err) {
+        clearTimeout(timeoutId);
+        const fallback = getFallbackVerse(inputVal);
+        refEl.innerText = fallback.reference;
+        textEl.innerText = `${fallback.summary} (Shown because the external Bible API was slow or unreachable.)`;
       }
     }
 
     function loadRandomVerse() {
-      const pick = SAMPLE_VERSES[Math.floor(Math.random() * SAMPLE_VERSES.length)];
-      document.getElementById('verse-lookup-input').value = pick;
+      currentVerseIndex = Math.floor(Math.random() * SAMPLE_VERSES.length);
+      const pick = SAMPLE_VERSES[currentVerseIndex];
+      const inputEl = document.getElementById("verse-lookup-input");
+      if (inputEl) inputEl.value = pick;
       loadBibleVerse(pick);
     }
 
@@ -1245,7 +1413,12 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
       }
       renderDevotionalPosts();
 
-      loadBibleVerse("Psalm 23:1");
+      const savedVersion = localStorage.getItem("grem_bible_version");
+      if (savedVersion && document.getElementById("bible-version-select")) {
+        document.getElementById("bible-version-select").value = savedVersion;
+      }
+      loadBibleVerse(SAMPLE_VERSES[0]);
+      startAutoVerseTimer();
     });
   </script>
 </body>
