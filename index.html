@@ -3,14 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore the books, teachings, practical tools and ideas of Obayan Emmanuel Olu — Living a Leading Life. Faith, purpose, leadership and transformation." />
+  <meta name="description" content="Explore the books, teachings, practical tools and ideas of Obayan Emmanuel Olu. Living a Leading Life is rooted in Faith, Purpose, Leadership and Transformation." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://obayanemmanuel.github.io/" />
   <meta name="theme-color" content="#071329" />
   <meta property="og:title" content="Obayan Emmanuel Olu | Living a Leading Life" />
   <meta property="og:description" content="Faith · Purpose · Leadership · Transformation." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://obayanemmanuel.github.io/" />
+  <meta property="og:image" content="https://obayanemmanuel.github.io/assets/home-banner.webp" />
+  <meta property="og:image:alt" content="Living a Leading Life — Obayan Emmanuel Olu" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Obayan Emmanuel Olu | Living a Leading Life" />
+  <meta name="twitter:description" content="Faith · Purpose · Leadership · Transformation." />
+  <meta name="twitter:image" content="https://obayanemmanuel.github.io/assets/home-banner.webp" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/brand-overrides.css" />
   <title>Obayan Emmanuel Olu | Living a Leading Life</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Obayan Emmanuel Olu",
+    "url": "https://obayanemmanuel.github.io/",
+    "image": "https://obayanemmanuel.github.io/assets/obayan-emmanuel-olu-portrait.webp",
+    "description": "Author, teacher and creator sharing resources and teachings on faith, purpose, leadership and transformation.",
+    "sameAs": [
+      "https://www.youtube.com/@ObayanEmmanuelOlu",
+      "https://www.facebook.com/obayan.emmanueloluwabunmi",
+      "https://www.instagram.com/iamemmy4christ/",
+      "https://www.linkedin.com/in/iamemmy1/",
+      "https://www.amazon.com/author/obayanemmanuelolu"
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #071329;
@@ -285,30 +310,30 @@
     .close-btn { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
     .close-btn:hover { color: var(--text); }
 
-    /* Brand refresh overrides are maintained in css/brand-overrides.css for easy future editing. */
-    @import url("css/brand-overrides.css");
   </style>
+  <link rel="stylesheet" href="css/brand-overrides.css" />
 </head>
 <body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- TOP NAVIGATION -->
-  <nav>
+  <nav aria-label="Main navigation">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Obayan Emmanuel Olu home"><img src="assets/brand-logo.svg" alt="Obayan Emmanuel Olu — Living a Leading Life" /></a>
-      <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('overview', this)">Home</button>
-        <button class="tab-btn" onclick="switchTab('books', this)">Books & Store</button>
-        <button class="tab-btn" onclick="switchTab('apps', this)">Apps & Tools</button>
-        <button class="tab-btn" onclick="switchTab('media', this)">Watch & Listen</button>
-        <button class="tab-btn" onclick="switchTab('grem-ai', this)">✨ Grem-ai</button>
+      <div class="nav-tabs" role="tablist" aria-label="Website sections">
+        <button type="button" role="tab" aria-selected="true" aria-controls="view-overview" id="tab-overview" tabindex="0" class="tab-btn active" onclick="switchTab('overview', this)">Home</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="view-books" id="tab-books" tabindex="-1" class="tab-btn" onclick="switchTab('books', this)">Books & Store</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="view-apps" id="tab-apps" tabindex="-1" class="tab-btn" onclick="switchTab('apps', this)">Apps & Tools</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="view-media" id="tab-media" tabindex="-1" class="tab-btn" onclick="switchTab('media', this)">Watch & Listen</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="view-grem-ai" id="tab-grem-ai" tabindex="-1" class="tab-btn" onclick="switchTab('grem-ai', this)">✨ Grem-ai</button>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container">
 
     <!-- TAB 1: HOME / OVERVIEW -->
-    <div id="view-overview" class="view active">
+    <section id="view-overview" class="view active" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
       <div class="page-art"><img src="assets/home-banner.webp" alt="Obayan Emmanuel Olu — Living a Leading Life" fetchpriority="high"></div>
       <div class="hero">
         <img class="avatar" src="assets/obayan-emmanuel-olu-portrait.webp" alt="Portrait of Obayan Emmanuel Olu" />
@@ -316,8 +341,13 @@
           <div class="eyebrow">LIVING A LEADING LIFE</div>
           <h1>Obayan Emmanuel Olu</h1>
           <div class="pillars">FAITH · PURPOSE · LEADERSHIP · TRANSFORMATION</div>
-          <p>Author, teacher, and creator building media, books, digital resources, and practical tools.</p>
+          <p>Ideas that strengthen faith, clarify purpose, develop intentional leaders, and inspire lasting transformation. Explore teachings, books, practical resources, and digital tools designed to turn insight into meaningful action.</p>
           <div class="tagline-banner">Together, building a better and greater tomorrow.</div>
+          <div class="hero-actions" aria-label="Explore the website">
+            <button type="button" class="btn" onclick="switchTab('books', document.getElementById('tab-books'))">Explore Books & Resources</button>
+            <button type="button" class="btn btn-outline" onclick="switchTab('media', document.getElementById('tab-media'))">Watch & Listen</button>
+            <button type="button" class="btn btn-outline" onclick="switchTab('grem-ai', document.getElementById('tab-grem-ai'))">Meet Grem-AI</button>
+          </div>
 
           <div class="link-groups">
             <div class="link-group">
@@ -520,20 +550,21 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 2: BOOKS & STORE -->
-    <div id="view-books" class="view">
+    <section id="view-books" class="view" role="tabpanel" aria-labelledby="tab-books" tabindex="0">
       <div class="page-art"><img src="assets/books-store-banner.webp" alt="Books and Store — ideas that inspire and words that transform"></div>
       <div class="section-header">
-        <h2>Books & Digital Resources</h2>
+        <div><span class="eyebrow">READ · LEARN · APPLY</span><h2>Books & Digital Resources</h2><p class="section-intro">Explore published works and practical digital resources through the official storefronts.</p></div>
       </div>
+      <p class="store-note">For accurate titles, descriptions, prices, and availability, the official Amazon Author and Selar pages are the source of truth. This website links directly to those catalogues.</p>
       <div class="grid">
         <div class="card">
           <div>
             <span class="badge">AMAZON AUTHOR</span>
             <h3>Published Books by Obayan Emmanuel Olu</h3>
-            <p>Explore print and Kindle books focused on faith, purpose discovery, intentional leadership, and personal transformation.</p>
+            <p>Visit the author profile for the current catalogue of print and Kindle titles, with themes spanning faith, purpose, intentional leadership, and personal transformation.</p>
           </div>
           <div class="btn-row">
             <a class="btn" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">Browse Amazon Author</a>
@@ -545,7 +576,7 @@
           <div>
             <span class="badge">SELAR STOREFRONT</span>
             <h3>Digital Workbooks, Guides & Tools</h3>
-            <p>Download practical workbooks, leadership templates, and personal transformation guides directly from Selar.</p>
+            <p>Visit the official Selar storefront to see currently available digital workbooks, guides, templates, and personal development resources.</p>
           </div>
           <div class="btn-row">
             <a class="btn" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">Visit Selar Store</a>
@@ -556,8 +587,8 @@
         <div class="card">
           <div>
             <span class="badge">FAITH & PURPOSE SERIES</span>
-            <h3>Purpose & Personal Transformation Guides</h3>
-            <p>Actionable frameworks for clarifying life purpose, building consistent spiritual habits, and leading with conviction.</p>
+            <h3>Explore by Pillar</h3>
+            <p>Explore resources through the four central themes of Living a Leading Life: Faith, Purpose, Leadership, and Transformation. Availability and exact titles are shown on the official storefronts.</p>
           </div>
           <div class="btn-row">
             <a class="btn btn-outline" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">View on Amazon</a>
@@ -568,8 +599,8 @@
         <div class="card">
           <div>
             <span class="badge">LEADERSHIP & GROWTH</span>
-            <h3>Leadership Principles & Study Notes</h3>
-            <p>Companion study notes and leadership teachings aligned with the School of Personal Transformation broadcasts.</p>
+            <h3>Teachings & Further Learning</h3>
+            <p>Continue learning through the School of Personal Transformation audio broadcasts and the resources listed on the official Selar store.</p>
           </div>
           <div class="btn-row">
             <a class="btn btn-outline" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">Get on Selar</a>
@@ -577,13 +608,13 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 3: APPS & TOOLS -->
-    <div id="view-apps" class="view">
+    <section id="view-apps" class="view" role="tabpanel" aria-labelledby="tab-apps" tabindex="0">
       <div class="page-art"><img src="assets/pps-tools-banner.webp" alt="PPS and Tools — turn knowledge into meaningful action"></div>
       <div class="section-header">
-        <h2>Interactive Apps & Tools</h2>
+        <div><span class="eyebrow">PRACTICAL APPLICATION</span><h2>Interactive Apps & Tools</h2><p class="section-intro">Use simple tools to shape ideas, prepare content, and turn learning into practical next steps.</p></div>
       </div>
 
       <div class="card" style="margin-bottom: 1.5rem;">
@@ -622,15 +653,15 @@
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 4: WATCH & LISTEN -->
-    <div id="view-media" class="view">
+    <section id="view-media" class="view" role="tabpanel" aria-labelledby="tab-media" tabindex="0">
       <div class="page-art"><img src="assets/watch-listen-banner.webp" alt="Watch and Listen — insight to watch, wisdom to carry"></div>
       <div class="section-header">
-        <h2>LIVING A LEADING LIFE · @ObayanEmmanuelOlu</h2>
+        <div><span class="eyebrow">WATCH · LISTEN · GROW</span><h2>LIVING A LEADING LIFE · @ObayanEmmanuelOlu</h2><p class="section-intro">Explore video teachings on YouTube and audio broadcasts from the School of Personal Transformation.</p></div>
       </div>
-      <div class="page-art"><img src="assets/Emmanuel Olu YouTube Brand Banner(1).png" alt="Obayan Emmanuel Olu — Living a Leading Life YouTube brand identity" loading="lazy"></div>
+      <div class="page-art"><img src="assets/youtube-personal-brand-banner.webp" alt="Obayan Emmanuel Olu — Living a Leading Life YouTube brand identity" loading="lazy"></div>
       <div class="card" style="margin-bottom: 1.5rem;">
         <h3 style="margin-bottom: 0.5rem;">Official YouTube Channel & Mixlr</h3>
         <p style="margin-bottom: 1rem;">Visit your YouTube channel directly or launch School of Personal Transformation on Mixlr.</p>
@@ -639,16 +670,17 @@
           <a class="btn btn-outline" href="https://school-of-personal-transformation.mixlr.com/" target="_blank" rel="noopener noreferrer">Listen on Mixlr</a>
         </div>
         <div class="video-box">
-          <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=ObayanEmmanuelOlu" title="Living a Leading Life YouTube Channel" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=ObayanEmmanuelOlu" title="Living a Leading Life YouTube videos" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
+        <p class="media-fallback">If the video feed does not load in your browser, <a href="https://www.youtube.com/@ObayanEmmanuelOlu" target="_blank" rel="noopener noreferrer">open the official YouTube channel</a> directly.</p>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 5: GREM-AI -->
-    <div id="view-grem-ai" class="view">
+    <section id="view-grem-ai" class="view" role="tabpanel" aria-labelledby="tab-grem-ai" tabindex="0">
       <div class="page-art"><img src="assets/grem-ai-banner.webp" alt="Grem-AI — ask better questions and unlock new possibilities"></div>
       <div class="section-header">
-        <h2>Grem-ai Studio</h2>
+        <div><span class="eyebrow">YOUR CREATIVE & LEARNING COMPANION</span><h2>Grem-ai Studio</h2><p class="section-intro">Ask questions, develop ideas, draft devotionals, and explore your saved knowledge. Responses depend on the assistant service and knowledge sources configured for this site.</p></div>
         <span id="grem-status" style="color: var(--muted); font-size: 0.85rem;">Status: Ready (Shared KB + Local KB & Voice Ready)</span>
       </div>
 
@@ -675,7 +707,7 @@
         </div>
       </div>
 
-      <div class="chat-container">
+      <div class="chat-container" aria-label="Grem-AI chat workspace">
         <div class="chat-header">
           <strong>🤖 Grem-ai</strong>
           <div class="chat-actions">
@@ -685,7 +717,7 @@
             <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="clearChat()">Clear Chat</button>
           </div>
         </div>
-        <div id="chat-messages" class="chat-messages"></div>
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation"></div>
 
         <!-- Starter Prompt Chips -->
         <div id="grem-starter-chips" class="starter-chips">
@@ -697,17 +729,18 @@
 
         <div class="chat-input-row">
           <button id="mic-btn" class="btn btn-outline" style="padding: 0.65rem 0.8rem;" title="Tap to speak (requires HTTPS & mic permission)" onclick="toggleMicInput()">🎤</button>
-          <input id="chat-input" type="text" placeholder="Ask Grem-ai about your local KB, draft a book section or devotional, or tap 🎤..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button class="btn" onclick="sendChat()">Send</button>
+          <input id="chat-input" type="text" aria-label="Message Grem-AI" placeholder="Ask Grem-AI a question or share an idea..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn" type="button" onclick="sendChat()" aria-label="Send message to Grem-AI">Send</button>
         </div>
       </div>
-    </div>
+    </section>
 
-  </div>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-brand">OBAYAN EMMANUEL OLU <span>·</span> LIVING A LEADING LIFE</div>
     <p>Faith · Purpose · Leadership · Transformation</p>
+    <div class="footer-links"><a href="https://www.facebook.com/obayan.emmanueloluwabunmi" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/iamemmy4christ/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/iamemmy1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@ObayanEmmanuelOlu" target="_blank" rel="noopener noreferrer">YouTube</a></div>
     <small>Together, building a better and greater tomorrow.</small>
   </footer>
 
@@ -895,11 +928,40 @@ CORE GROUNDING & ANTI-HALLUCINATION RULES:
     }
 
     function switchTab(tabName, btnElement) {
+      const target = document.getElementById('view-' + tabName);
+      if (!target) return;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('view-' + tabName).classList.add('active');
-      if (btnElement) btnElement.classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('tabindex', '-1');
+      });
+      target.classList.add('active');
+      const activeButton = btnElement || document.getElementById('tab-' + tabName);
+      if (activeButton) {
+        activeButton.classList.add('active');
+        activeButton.setAttribute('aria-selected', 'true');
+        activeButton.setAttribute('tabindex', '0');
+      }
+      target.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
+
+
+    document.querySelector('.nav-tabs')?.addEventListener('keydown', event => {
+      const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const current = tabs.indexOf(document.activeElement);
+      if (current < 0) return;
+      let next = current;
+      if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
+    });
 
     function closeModal() {
       document.getElementById('modal-backdrop').classList.remove('open');

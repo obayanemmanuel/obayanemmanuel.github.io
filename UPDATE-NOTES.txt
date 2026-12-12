@@ -1,0 +1,16 @@
+OBAYAN EMMANUEL OLU — WEBSITE IMPROVEMENT PACKAGE
+
+This update applies a conservative professional refinement to the supplied website backup. Existing feature scripts and service endpoints have been retained.
+
+Seven priorities addressed:
+1. Homepage messaging: clearer positioning, improved introductory copy, and direct calls to action.
+2. Mobile responsiveness: improved small-screen navigation, card layout, chat controls, and touch targets.
+3. Navigation: semantic tab roles, selected-state updates, keyboard navigation, skip link, and focus handling.
+4. Books & Store: clearer storefront presentation and accurate catalogue guidance; no unverified book titles or prices have been invented.
+5. Watch & Listen: clearer media introduction, lazy-loaded video frame, direct official-channel fallback, and repaired image reference using a supplied asset.
+6. Grem-AI: clearer onboarding copy, accessible conversation announcements, and improved mobile chat layout. Existing AI service configuration remains unchanged.
+7. SEO & discoverability: improved description, canonical URL, Open Graph/Twitter sharing metadata, and Person structured data.
+
+Important: This is a static-site code update. It does not verify or change third-party service credentials, Cloudflare Worker settings, Web3Forms settings, YouTube/Mixlr availability, or the actual contents/prices of external storefronts. Those must be tested after deployment.
+
+INSTALLATION: Upload the CONTENTS of this folder to the root of the GitHub Pages repository and commit the changes. Do not upload this ZIP file itself.
