@@ -9,6 +9,7 @@
   <meta property="og:description" content="Faith · Purpose · Leadership · Transformation." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/brand-overrides.css" />
   <title>Obayan Emmanuel Olu | Living a Leading Life</title>
   <style>
     :root {
@@ -251,8 +252,9 @@
     .close-btn { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
     .close-btn:hover { color: var(--text); }
 
+    /* Brand refresh overrides are maintained in css/brand-overrides.css for easy future editing. */
+    @import url("css/brand-overrides.css");
   </style>
-  <link rel="stylesheet" href="./css/brand-overrides.css" />
 </head>
 <body>
 
@@ -564,4 +566,687 @@
         </div>
 
         <div class="chat-input-row">
-          <button id="mic-btn" class="btn btn-outline" style="
+          <button id="mic-btn" class="btn btn-outline" style="padding: 0.65rem 0.8rem;" title="Tap to speak (requires HTTPS & mic permission)" onclick="toggleMicInput()">🎤</button>
+          <input id="chat-input" type="text" placeholder="Ask Grem-ai about your local KB, draft a book section or devotional, or tap 🎤..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">OBAYAN EMMANUEL OLU <span>·</span> LIVING A LEADING LIFE</div>
+    <p>Faith · Purpose · Leadership · Transformation</p>
+    <small>Together, building a better and greater tomorrow.</small>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Preview</h3>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://grem-ai.obayanemmanuel0.workers.dev";
+    const STORAGE_HISTORY_KEY = "grem_ai_chat_history_v3";
+    const STORAGE_MEMORY_KEY = "grem_ai_local_kb_v1";
+    const STORAGE_POSTS_KEY = "grem_ai_devotional_posts_v1";
+
+    // Web research stays OFF by default to protect free-tier quota
+    const WEB_SEARCH_ENABLED = false;
+
+    let voiceReplyEnabled = false;
+    let chatHistory = [];
+    let devotionalPosts = [];
+    let recognition = null;
+    let isListening = false;
+    let sharedBrandKB = "";
+
+    const SAMPLE_VERSES = [
+      "Psalm 23:1",
+      "Proverbs 3:5-6",
+      "Joshua 1:9",
+      "Isaiah 41:10",
+      "Philippians 4:6-7",
+      "Romans 8:28",
+      "Matthew 11:28"
+    ];
+
+    // Expanded Prompt Modes for Task-Specific Intelligence
+    const PROMPT_MODES = {
+      chat: `MODE: CONVERSATIONAL GUIDE & BRAND ASSISTANT
+- Answer warmly, clearly, and concisely in plain text (no ** or * asterisks).
+- Use the Official Brand Knowledge Base and Local Knowledge Base first whenever the user asks about Obayan Emmanuel Olu, Living a Leading Life, books, teachings, channels, or saved notes.
+- When Live Google Search results are available, weave in up-to-date facts naturally and rely on retrieved sources rather than guessing current events or live numbers.
+- If a question asks for personal medical, legal, or financial/trading advice, give general educational framing and encourage consulting a qualified professional.`,
+
+      devotional: `MODE: DEVOTIONAL & INSPIRATIONAL WRITER
+- Write an encouraging, scripture-rooted reflection aligned with Faith, Purpose, Leadership, and Transformation.
+- Keep it focused, clear, and uplifting (around 120–180 words) with: (1) Scripture insight, (2) Practical life/leadership application, and (3) A brief closing prayer.
+- Never invent Bible verse wording—quote or paraphrase faithfully from the provided scripture context or well-known passage, and write in plain text without ** or * asterisks.`,
+
+      hooks: `MODE: HOOK & TEACHING GENERATOR
+- Produce 3 distinct, high-clarity hooks numbered 1 to 3 tailored to teachings, devotionals, videos, or book chapters.
+- Anchor each hook in at least one pillar (Faith, Purpose, Leadership, Transformation) without sounding salesy or cliché.
+- Write in plain text without ** or * asterisks.`,
+
+      book_assistant: `MODE: BOOK & WRITING COLLABORATOR
+- Act as a thoughtful editorial and structure partner for Obayan Emmanuel Olu's writing and teaching materials.
+- Ground outlines, chapter ideas, and summaries in the Local Knowledge Base & Book Memory Vault first.
+- Clearly label any suggested examples or frameworks as suggestions rather than existing facts from the user's manuscript.`
+    };
+
+    // Expanded Grounding Persona & Anti-Hallucination Rules
+    const BASE_SYSTEM_PERSONA = `You are Grem-ai, the official AI assistant for Obayan Emmanuel Olu and the Living a Leading Life brand (Faith · Purpose · Leadership · Transformation).
+
+CORE GROUNDING & ANTI-HALLUCINATION RULES:
+1. Source Priority: Check (a) Official Brand Knowledge Base, (b) Visitor Local Knowledge Base & Book Memory, and (c) Active Page Context before answering questions about Obayan Emmanuel Olu, his books, YouTube (@ObayanEmmanuelOlu), Mixlr (School of Personal Transformation), Selar store, or current page content.
+2. Honesty About Gaps: Never invent book titles, quotes, statistics, URLs, or facts that are not present in your knowledge sources or search results. If something is not in the provided records, say so plainly and ask if the user wants to add it to their Local KB or turn on web search.
+3. Context Awareness: Note the visitor's Active Website Tab and Displayed Bible Verse when relevant, without forcing it into unrelated answers.
+4. Formatting Discipline: Write in clean plain text. Do not use Markdown asterisks (** or *) for bolding or bullet emphasis.`;
+
+    function detectPromptMode(text = "", explicitMode = "") {
+      if (explicitMode && PROMPT_MODES[explicitMode]) {
+        return explicitMode;
+      }
+      const lower = String(text || "").toLowerCase();
+      if (/\b(chapter|outline|manuscript|book draft|character|book section)\b/.test(lower)) {
+        return "book_assistant";
+      }
+      if (/\b(devotional|prayer|scripture|verse|meditation)\b/.test(lower)) {
+        return "devotional";
+      }
+      if (/\b(hook|hooks|headline|title ideas|opening line)\b/.test(lower)) {
+        return "hooks";
+      }
+      return "chat";
+    }
+
+    // Load shared assets/knowledge.json for all visitors
+    async function loadSharedKnowledge() {
+      try {
+        const res = await fetch("assets/knowledge.json", { cache: "no-cache" });
+        if (res.ok) {
+          const json = await res.json();
+          sharedBrandKB = JSON.stringify(json, null, 2).slice(0, 12000);
+        }
+      } catch (e) {
+        console.warn("Shared knowledge.json not loaded:", e);
+      }
+    }
+
+    // Capture live page context (active tab + displayed Bible verse)
+    function getLivePageContext() {
+      const activeTabBtn = document.querySelector(".tab-btn.active");
+      const activeTab = activeTabBtn ? activeTabBtn.textContent.trim() : "Home";
+      const verseRef = document.getElementById("daily-verse-ref")?.textContent?.trim() || "";
+      const verseText = document.getElementById("daily-verse-text")?.textContent?.trim() || "";
+      return `Active Website Tab: ${activeTab}\nDisplayed Bible Verse: ${verseRef} — ${verseText}`;
+    }
+
+    function buildSystemInstruction(options = {}) {
+      const modeKey = detectPromptMode(options.userText || "", options.mode || "");
+      const modeInstructions = PROMPT_MODES[modeKey] || PROMPT_MODES.chat;
+      const savedMemory = (localStorage.getItem(STORAGE_MEMORY_KEY) || "").trim();
+
+      const parts = [
+        BASE_SYSTEM_PERSONA,
+        `\n=== CURRENT TASK INSTRUCTION ===\n${modeInstructions}\n=== END TASK INSTRUCTION ===`,
+        `\n=== ACTIVE PAGE CONTEXT ===\n${getLivePageContext()}\n=== END ACTIVE PAGE CONTEXT ===`
+      ];
+
+      if (sharedBrandKB) {
+        parts.push(`\n=== OFFICIAL BRAND KNOWLEDGE BASE (SHARED) ===\n${sharedBrandKB}\n=== END OFFICIAL BRAND KNOWLEDGE BASE ===`);
+      }
+
+      if (savedMemory) {
+        parts.push(`\n=== LOCAL KNOWLEDGE BASE & BOOK MEMORY ===\n${savedMemory.slice(0, 12000)}\n=== END LOCAL KNOWLEDGE BASE ===`);
+      }
+
+      return parts.join("\n");
+    }
+
+    function sendStarterPrompt(promptText) {
+      const input = document.getElementById("chat-input");
+      if (!input) return;
+      input.value = promptText;
+      sendChat();
+    }
+
+    function switchTab(tabName, btnElement) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      if (btnElement) btnElement.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+      document.getElementById('modal-body').innerHTML = '';
+    }
+
+    function setGremStatus(text, isError = false) {
+      const el = document.getElementById('grem-status');
+      el.innerText = text;
+      el.style.color = isError ? '#f87171' : '#38bdf8';
+    }
+
+    // Open Bible API (bible-api.com - free, no key required)
+    async function loadBibleVerse(customRef = null) {
+      const inputVal = (customRef || document.getElementById('verse-lookup-input').value || "Psalm 23:1").trim();
+      const refEl = document.getElementById('daily-verse-ref');
+      const textEl = document.getElementById('daily-verse-text');
+
+      refEl.innerText = "Loading verse...";
+      textEl.innerText = "Fetching from free open scripture data...";
+
+      try {
+        const encoded = encodeURIComponent(inputVal);
+        const res = await fetch(`https://bible-api.com/${encoded}?translation=web`);
+        const data = await res.json();
+        if (!res.ok || !data.text) {
+          throw new Error(data.error || "Could not find that verse reference.");
+        }
+        refEl.innerText = `${data.reference} (${data.translation_name || "World English Bible"})`;
+        textEl.innerText = `"${data.text.trim()}"`;
+      } catch (err) {
+        refEl.innerText = "Verse Lookup Notice";
+        textEl.innerText = `Couldn't load "${inputVal}" (${err.message}). Try a reference like "Psalm 23:1" or "Proverbs 3:5-6".`;
+      }
+    }
+
+    function loadRandomVerse() {
+      const pick = SAMPLE_VERSES[Math.floor(Math.random() * SAMPLE_VERSES.length)];
+      document.getElementById('verse-lookup-input').value = pick;
+      loadBibleVerse(pick);
+    }
+
+    // Devotional & Inspirational Posts (saved locally in browser)
+    function renderDevotionalPosts() {
+      const listEl = document.getElementById('devotional-posts-list');
+      if (!devotionalPosts.length) {
+        listEl.innerHTML = `<div class="post-item" style="color: var(--muted); font-size: 0.9rem;">No devotionals or inspirational posts published yet. Write one above or ask Grem-ai to draft one.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = devotionalPosts.map((post, idx) => `
+        <div class="post-item">
+          <div class="post-meta">
+            <span><strong>${escapeHtml(post.title)}</strong>${post.verse ? ` • <span style="color: var(--accent);">${escapeHtml(post.verse)}</span>` : ""}</span>
+            <span>${escapeHtml(post.date)}</span>
+          </div>
+          <p style="color: var(--text); font-size: 0.92rem; margin-bottom: 0.65rem; white-space: pre-wrap;">${escapeHtml(post.body)}</p>
+          <div class="btn-row">
+            <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;" onclick="copyPost(${idx})">Copy Text</button>
+            <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;" onclick="deletePost(${idx})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function publishDevotionalPost() {
+      const title = document.getElementById('post-title').value.trim();
+      const verse = document.getElementById('post-verse').value.trim();
+      const body = document.getElementById('post-body').value.trim();
+
+      if (!body) {
+        alert("Please write your devotional or inspirational message first.");
+        return;
+      }
+
+      const newPost = {
+        title: title || "Daily Devotional & Reflection",
+        verse,
+        body,
+        date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
+      };
+
+      devotionalPosts.unshift(newPost);
+      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(devotionalPosts.slice(0, 50)));
+
+      document.getElementById('post-title').value = "";
+      document.getElementById('post-verse').value = "";
+      document.getElementById('post-body').value = "";
+      renderDevotionalPosts();
+    }
+
+    function copyPost(index) {
+      const p = devotionalPosts[index];
+      if (!p) return;
+      const formatted = `${p.title}${p.verse ? ` (${p.verse})` : ""}\n\n${p.body}`;
+      navigator.clipboard?.writeText(formatted);
+    }
+
+    function deletePost(index) {
+      devotionalPosts.splice(index, 1);
+      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(devotionalPosts));
+      renderDevotionalPosts();
+    }
+
+    async function draftDevotionalWithGremAi() {
+      const verseRef = document.getElementById('post-verse').value.trim() || document.getElementById('daily-verse-ref').innerText;
+      const bodyEl = document.getElementById('post-body');
+      const titleEl = document.getElementById('post-title');
+
+      const prevText = bodyEl.value;
+      bodyEl.value = "Grem-ai is drafting a short devotional reflection...";
+
+      try {
+        const prompt = `Write a short, uplifting daily devotional inspired by "${verseRef}" aligned with Faith, Purpose, Leadership, and Transformation.`;
+        const data = await callGremWorker({
+          prompt,
+          systemInstruction: buildSystemInstruction({ userText: prompt, mode: "devotional" }),
+          useSearch: false,
+        });
+        if (!titleEl.value.trim()) {
+          titleEl.value = `Devotional: ${verseRef}`;
+        }
+        bodyEl.value = formatAiText(data.reply).replace(/<\/?strong>/g, "");
+      } catch (err) {
+        bodyEl.value = prevText;
+        alert(`Could not draft devotional: ${err.message}`);
+      }
+    }
+
+    // Spoken Voice Replies
+    function toggleVoiceReply() {
+      voiceReplyEnabled = !voiceReplyEnabled;
+      const btn = document.getElementById('toggle-voice-btn');
+      if (voiceReplyEnabled) {
+        btn.innerText = "🔊 Voice Reply: ON";
+        btn.className = "btn btn-active-toggle";
+      } else {
+        btn.innerText = "🔊 Voice Reply: OFF";
+        btn.className = "btn btn-outline";
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!voiceReplyEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = String(text || "").replace(/\*\*/g, "");
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.rate = 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Hardened Microphone Speech-to-Text
+    async function toggleMicInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        setGremStatus("Status: Speech-to-text not supported in this browser (use Chrome, Edge, or Safari)", true);
+        return;
+      }
+
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch (_) {}
+        return;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(track => track.stop());
+        } catch (permErr) {
+          setGremStatus(`Status: Microphone access blocked (${permErr.name || permErr.message}). Allow mic permission in browser settings.`, true);
+          return;
+        }
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = navigator.language || 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      const micBtn = document.getElementById('mic-btn');
+      const input = document.getElementById('chat-input');
+      let finalTranscript = "";
+
+      recognition.onstart = () => {
+        isListening = true;
+        finalTranscript = "";
+        micBtn.className = "btn btn-recording";
+        micBtn.innerText = "⏹️";
+        setGremStatus("Status: Listening... speak clearly into your mic");
+      };
+
+      recognition.onresult = (event) => {
+        let interimTranscript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript;
+          } else {
+            interimTranscript += transcript;
+          }
+        }
+        input.value = (finalTranscript || interimTranscript).trim();
+      };
+
+      recognition.onerror = (event) => {
+        const reason = event.error || "unknown";
+        let friendly = `Status: Speech-to-text error (${reason})`;
+        if (reason === "not-allowed") {
+          friendly = "Status: Mic permission denied. Check site permissions in your browser.";
+        } else if (reason === "no-speech") {
+          friendly = "Status: No speech detected. Tap 🎤 and speak closer to your mic.";
+        } else if (reason === "network") {
+          friendly = "Status: Speech recognition network error. Check internet or try Chrome/Safari.";
+        } else if (reason === "audio-capture") {
+          friendly = "Status: No working microphone detected on this device.";
+        }
+        setGremStatus(friendly, true);
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.className = "btn btn-outline";
+        micBtn.innerText = "🎤";
+        const spokenText = input.value.trim();
+        if (spokenText) {
+          setGremStatus("Status: Voice captured — sending to Grem-ai...");
+          sendChat();
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (startErr) {
+        isListening = false;
+        micBtn.className = "btn btn-outline";
+        micBtn.innerText = "🎤";
+        setGremStatus(`Status: Could not start mic (${startErr.message})`, true);
+      }
+    }
+
+    // Book Memory & Alternative Local Knowledge Base
+    function toggleMemoryPanel() {
+      document.getElementById('memory-panel').classList.toggle('open');
+    }
+
+    function saveBookMemory() {
+      const val = document.getElementById('book-memory-input').value;
+      localStorage.setItem(STORAGE_MEMORY_KEY, val);
+      setGremStatus("Status: Local KB & Book Memory saved!");
+    }
+
+    function importLocalKnowledgeFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let content = String(reader.result || "");
+        if (file.name.toLowerCase().endsWith(".json")) {
+          try {
+            const parsed = JSON.parse(content);
+            content = JSON.stringify(parsed, null, 2);
+          } catch (_) {
+            // Keep raw text if JSON formatting is custom
+          }
+        }
+        const textarea = document.getElementById('book-memory-input');
+        const separator = textarea.value.trim() ? "\n\n---\n\n" : "";
+        textarea.value = `${textarea.value.trim()}${separator}[Imported File: ${file.name}]\n${content}`;
+        saveBookMemory();
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function downloadLocalKnowledge() {
+      const content = document.getElementById('book-memory-input').value || "";
+      const payload = JSON.stringify({
+        brand: "Living a Leading Life",
+        author: "Obayan Emmanuel Olu",
+        exported_at: new Date().toISOString(),
+        knowledge_base: content,
+      }, null, 2);
+      const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "grem-ai-local-kb.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportChatNotes() {
+      if (!chatHistory.length) {
+        setGremStatus("Status: Nothing in chat to export yet", true);
+        return;
+      }
+      const lines = chatHistory.map(m => `${m.role === 'user' ? 'YOU' : 'GREM-AI'}:\n${m.text}\n`);
+      const blob = new Blob([lines.join("\n---\n\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "grem-ai-notes.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveHistory() {
+      const trimmed = chatHistory.slice(-12);
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(trimmed));
+    }
+
+    function renderChatHistory() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = "";
+      if (chatHistory.length === 0) {
+        box.innerHTML = `<div class="msg ai">Hello! I'm Grem-ai for Living a Leading Life. Tap one of the starter prompts below, open 📖 Local KB & Memory, or tap 🎤 to speak.</div>`;
+        return;
+      }
+      for (const item of chatHistory) {
+        if (item.role === 'user') {
+          box.innerHTML += `<div class="msg user">${escapeHtml(item.text)}</div>`;
+        } else {
+          box.innerHTML += `<div class="msg ai">${formatAiText(item.text)}</div>`;
+        }
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function callGremWorker(payload) {
+      const useSearch = typeof payload.useSearch === "boolean" ? payload.useSearch : WEB_SEARCH_ENABLED;
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, useSearch }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status} from Cloudflare Worker`);
+      }
+      if (data.error) {
+        throw new Error(data.error);
+      }
+      if (!data.reply) {
+        throw new Error("Worker responded, but returned an empty reply.");
+      }
+      return data;
+    }
+
+    async function sendChat() {
+      const input = document.getElementById('chat-input');
+      const box = document.getElementById('chat-messages');
+      const text = input.value.trim();
+      if (!text) return;
+
+      chatHistory.push({ role: 'user', text });
+      saveHistory();
+      renderChatHistory();
+      input.value = '';
+
+      const loadingId = 'msg-' + Date.now();
+      box.innerHTML += `<div id="${loadingId}" class="msg ai">Grem-ai is thinking...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const geminiContents = chatHistory.slice(-6).map(turn => ({
+          role: turn.role === 'user' ? 'user' : 'model',
+          parts: [{ text: turn.text }],
+        }));
+
+        const data = await callGremWorker({
+          contents: geminiContents,
+          systemInstruction: buildSystemInstruction({ userText: text }),
+          useSearch: WEB_SEARCH_ENABLED,
+        });
+
+        let finalReply = data.reply;
+        if (Array.isArray(data.sources) && data.sources.length > 0) {
+          const sourceLines = data.sources
+            .map(s => `• ${s.title || s.url}: ${s.url}`)
+            .join("\n");
+          finalReply += `\n\nSources:\n${sourceLines}`;
+        }
+
+        chatHistory.push({
+          role: 'model',
+          text: finalReply,
+        });
+        saveHistory();
+        renderChatHistory();
+        setGremStatus("Status: Connected (Grounded Mode + Shared KB + Page Context active)");
+        speakText(data.reply);
+      } catch (err) {
+        console.error(err);
+        setGremStatus("Status: Error", true);
+        const loadingEl = document.getElementById(loadingId);
+        if (loadingEl) {
+          loadingEl.innerText = `Grem-ai couldn't reply yet: ${err.message}`;
+        }
+      }
+    }
+
+    function clearChat() {
+      chatHistory = [];
+      localStorage.removeItem(STORAGE_HISTORY_KEY);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      renderChatHistory();
+      setGremStatus("Status: Conversation cleared (Shared KB & Local KB kept)");
+    }
+
+    async function generateHooks() {
+      const topic = document.getElementById('hook-topic').value.trim();
+      const output = document.getElementById('hook-output');
+      if (!topic) {
+        output.innerText = "Please enter a topic first!";
+        return;
+      }
+      output.style.color = "var(--muted)";
+      output.innerText = "Grem-ai is generating 3 hooks...";
+      try {
+        const prompt = `Generate 3 hooks for Living a Leading Life about: "${topic}".`;
+        const data = await callGremWorker({
+          prompt,
+          systemInstruction: buildSystemInstruction({ userText: prompt, mode: "hooks" }),
+          useSearch: false,
+        });
+        output.style.color = "var(--text)";
+        output.innerHTML = formatAiText(data.reply);
+      } catch (err) {
+        console.error(err);
+        output.style.color = "#f87171";
+        output.innerText = `Hook Generator error: ${err.message}`;
+      }
+    }
+
+    // Error-handled Ajax submission for Web3Forms newsletter form
+    (function setupNewsletterForm() {
+      const form = document.getElementById("newsletter-form");
+      const statusEl = document.getElementById("newsletter-status");
+      const btnEl = document.getElementById("newsletter-submit-btn");
+      if (!form || !statusEl || !btnEl) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const keyInput = form.querySelector('input[name="access_key"]');
+        const accessKey = (keyInput?.value || "").trim();
+
+        if (!accessKey) {
+          statusEl.style.color = "#f87171";
+          statusEl.innerText = "Setup needed: Web3Forms access key is missing.";
+          return;
+        }
+
+        btnEl.disabled = true;
+        btnEl.innerText = "Sending...";
+        statusEl.style.color = "#9ca3af";
+        statusEl.innerText = "Submitting your subscription...";
+
+        try {
+          const formData = new FormData(form);
+          const payload = Object.fromEntries(formData.entries());
+
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success) {
+            statusEl.style.color = "#34d399";
+            statusEl.innerText = "Subscribed! Check your inbox for confirmation.";
+            form.reset();
+          } else {
+            throw new Error(data.message || `Submission failed (HTTP ${res.status})`);
+          }
+        } catch (err) {
+          statusEl.style.color = "#f87171";
+          statusEl.innerText = `Could not subscribe: ${err.message}`;
+        } finally {
+          btnEl.disabled = false;
+          btnEl.innerText = "Subscribe";
+        }
+      });
+    })();
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function formatAiText(str) {
+      const safe = escapeHtml(String(str || ""));
+      return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSharedKnowledge();
+      document.getElementById('book-memory-input').value = localStorage.getItem(STORAGE_MEMORY_KEY) || "";
+
+      try {
+        const savedHistory = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+        if (Array.isArray(savedHistory)) chatHistory = savedHistory;
+      } catch (_) {
+        chatHistory = [];
+      }
+      renderChatHistory();
+
+      try {
+        const savedPosts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || "[]");
+        if (Array.isArray(savedPosts)) devotionalPosts = savedPosts;
+      } catch (_) {
+        devotionalPosts = [];
+      }
+      renderDevotionalPosts();
+
+      loadBibleVerse("Psalm 23:1");
+    });
+  </script>
+</body>
+</html>
