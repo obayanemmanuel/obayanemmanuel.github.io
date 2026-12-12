@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.1",
+  "last_updated": "2026-12-12",
+  "brand": {
+    "name": "Living a Leading Life",
+    "founder": "Obayan Emmanuel Olu",
+    "pillars": [
+      "Faith",
+      "Purpose",
+      "Leadership",
+      "Transformation"
+    ],
+    "mission": "Equipping individuals to live intentionally, lead effectively, and transform their spheres of influence.",
+    "tagline": "Together, building a better and greater tomorrow.",
+    "website": "https://obayanemmanuel.github.io/"
+  },
+  "books": {
+    "author_profile": {
+      "author_name": "Obayan Emmanuel Olu",
+      "platform": "Amazon Author",
+      "url": "https://www.amazon.com/author/obayanemmanuelolu",
+      "summary": "Published print and Kindle books focused on faith, purpose discovery, intentional leadership, and personal transformation."
+    },
+    "catalog": [
+      {
+        "title": "[Add exact book title here]",
+        "format": "Kindle / Paperback",
+        "primary_pillar": "Purpose / Leadership",
+        "audience": "Emerging leaders, creatives, and believers seeking intentional growth",
+        "key_themes": [
+          "[Theme 1]",
+          "[Theme 2]"
+        ],
+        "where_to_get": "Amazon Author",
+        "notes": "Verified title — fill in details once confirmed."
+      }
+    ]
+  },
+  "courses_and_digital_resources": {
+    "storefront": {
+      "platform": "Selar",
+      "url": "https://selar.com/2st3pm6843",
+      "summary": "Digital workbooks, practical guides, templates, and personal development resources."
+    },
+    "items": [
+      {
+        "name": "[Add exact course, guide, or digital resource name]",
+        "type": "Course / Workbook / Guide / Template",
+        "pillar": "Faith · Purpose · Leadership · Transformation",
+        "format": "Self-paced / Digital download",
+        "target_learner": "[Who benefits most from this resource]",
+        "outcomes": [
+          "[Key practical takeaway 1]",
+          "[Key practical takeaway 2]"
+        ],
+        "where_to_get": "Selar Store",
+        "notes": "Update once live on Selar."
+      }
+    ]
+  },
+  "ministry_and_media": {
+    "youtube": {
+      "channel_name": "LIVING A LEADING LIFE",
+      "handle": "@ObayanEmmanuelOlu",
+      "url": "https://www.youtube.com/@ObayanEmmanuelOlu",
+      "focus": "Video teachings, leadership insights, and personal transformation messages."
+    },
+    "mixlr": {
+      "station_name": "School of Personal Transformation",
+      "url": "https://school-of-personal-transformation.mixlr.com/",
+      "focus": "Live audio broadcasts, teachings, prayer sessions, and transformation gatherings.",
+      "schedule_note": "Check the Mixlr channel or announcements for live broadcast times."
+    },
+    "community_and_newsletter": {
+      "newsletter": "Living a Leading Life List (via website Home tab)",
+      "social_links": {
+        "facebook": "https://www.facebook.com/obayan.emmanueloluwabunmi",
+        "instagram": "https://www.instagram.com/iamemmy4christ/",
+        "linkedin": "https://www.linkedin.com/in/iamemmy1/"
+      }
+    }
+  },
+  "catalog_rules_for_ai": [
+    "Only state specific book titles, course names, or prices if explicitly listed in catalog or items above.",
+    "If a visitor asks for a book or course recommendation and an exact title is not listed yet, recommend the relevant pillar and direct them to Amazon Author or the Selar Store without inventing book titles.",
+    "Distinguish clearly between books (Amazon Author), digital courses/guides/tools (Selar Store), and ministry teachings/audio (YouTube @ObayanEmmanuelOlu and Mixlr School of Personal Transformation)."
+  ]
+}
