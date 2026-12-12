@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore the books, teachings, practical tools and ideas of Obayan Emmanuel Olu — Living a Leading Life. Faith, purpose, leadership and transformation." />
+  <meta name="theme-color" content="#071329" />
+  <meta property="og:title" content="Obayan Emmanuel Olu | Living a Leading Life" />
+  <meta property="og:description" content="Faith · Purpose · Leadership · Transformation." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/brand-overrides.css" />
+  <title>Obayan Emmanuel Olu | Living a Leading Life</title>
+  <style>
+    :root {
+      --bg: #071329;
+      --surface: #0e1d37;
+      --surface-hover: #152847;
+      --border: rgba(224, 181, 91, 0.22);
+      --text: #f8f6ef;
+      --muted: #b8c4d8;
+      --accent: #e0b55b;
+      --accent-glow: rgba(224, 181, 91, 0.13);
+      --secondary: #8eacd5;
+      --success: #62c7a0;
+      --danger: #f28a8a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #111b33 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Top Navigation Bar */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+    }
+    .nav-inner {
+      max-width: 1040px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
+    .brand span { color: var(--accent); }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tab-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 0.45rem 0.85rem; border-radius: 8px; cursor: pointer;
+      font-size: 0.9rem; font-weight: 500; transition: 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface); }
+    .tab-btn.active {
+      color: var(--accent); background: var(--accent-glow);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    /* Main Container & Views */
+    .container { max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Section */
+    .hero {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem; margin-bottom: 2rem;
+    }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 50%;
+      border: 3px solid var(--accent); object-fit: cover; flex-shrink: 0;
+    }
+    .hero-info { flex: 1; min-width: 260px; }
+    .eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700; margin-bottom: 0.25rem;
+    }
+    .hero-info h1 { font-size: 1.9rem; margin-bottom: 0.25rem; }
+    .pillars { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.65rem; }
+    .hero-info p { color: var(--muted); margin-bottom: 0.75rem; }
+    .tagline-banner {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.65rem 0.9rem; font-size: 0.9rem; color: var(--text); margin-bottom: 1rem;
+    }
+    .link-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+    .link-group {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 0.9rem;
+    }
+    .link-group-title { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 0.5rem; }
+    .socials { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill {
+      text-decoration: none; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); padding: 0.35rem 0.75rem;
+      border-radius: 999px; font-size: 0.82rem; transition: 0.2s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Grids & Cards */
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem; display: flex;
+      flex-direction: column; justify-content: space-between; transition: 0.2s;
+    }
+    .card:hover { border-color: #3b4c6e; transform: translateY(-2px); }
+    .badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 6px; margin-bottom: 0.65rem;
+      background: var(--accent-glow); color: var(--accent); width: fit-content;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none;
+      background: var(--accent); color: #090d16; font-weight: 600;
+      padding: 0.55rem 1rem; border-radius: 8px; font-size: 0.88rem;
+      border: none; cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-active-toggle {
+      background: var(--accent-glow); color: var(--accent); border: 1px solid var(--accent);
+    }
+    .btn-recording {
+      background: rgba(248, 113, 113, 0.2); color: var(--danger); border: 1px solid var(--danger);
+    }
+
+    /* Devotional & Verse Section on Home Page */
+    .home-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem; margin-bottom: 2rem;
+    }
+    .verse-box {
+      background: var(--bg); border-left: 3px solid var(--accent);
+      border-radius: 8px; padding: 1rem 1.1rem; margin: 0.85rem 0 1.25rem;
+    }
+    .verse-ref {
+      color: var(--accent); font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem;
+    }
+    .devotional-form {
+      display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1rem;
+    }
+    .devotional-form textarea, .memory-panel textarea {
+      width: 100%; min-height: 95px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 0.75rem; font-family: inherit;
+      font-size: 0.92rem; resize: vertical;
+    }
+    .devotional-form textarea:focus, .memory-panel textarea:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .posts-list {
+      margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .post-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem;
+    }
+    .post-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem;
+    }
+
+    /* Video Embed */
+    .video-box {
+      position: relative; padding-bottom: 56.25%; height: 0;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Grem-ai Memory & Local KB Drawer */
+    .memory-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1rem;
+      display: none;
+    }
+    .memory-panel.open { display: block; }
+
+    /* Grem-ai Chat Interface */
+    .chat-container {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; height: 560px;
+    }
+    .chat-header {
+      padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; background: #0d1322;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .chat-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .chat-messages {
+      flex: 1; padding: 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .msg {
+      max-width: 84%; padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.94rem; white-space: pre-wrap;
+    }
+    .msg.ai { background: #1e293b; color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; }
+    .msg.user { background: var(--accent); color: #090d16; font-weight: 500; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .starter-chips {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      padding: 0.6rem 0.85rem; background: #07152b; border-top: 1px solid var(--border);
+    }
+    .chat-input-row {
+      display: flex; gap: 0.5rem; padding: 0.85rem; border-top: 1px solid var(--border); background: #0d1322;
+      align-items: center;
+    }
+    .chat-input-row input, .tool-input {
+      flex: 1; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 0.65rem 0.9rem; border-radius: 8px; font-size: 0.95rem;
+    }
+    .chat-input-row input:focus, .tool-input:focus { outline: none; border-color: var(--accent); }
+
+    /* Newsletter Bar */
+    .newsletter {
+      margin-top: 2.5rem; background: linear-gradient(135deg, #111827, #172036);
+      border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem;
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem;
+    }
+    .newsletter-forms { display: flex; flex-direction: column; gap: 0.85rem; flex: 1; min-width: 270px; max-width: 480px; }
+    .newsletter-form-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      z-index: 100; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 720px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-body { padding: 1.5rem; overflow-y: auto; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+    .close-btn:hover { color: var(--text); }
+
+    /* Brand refresh overrides are maintained in css/brand-overrides.css for easy future editing. */
+    @import url("css/brand-overrides.css");
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Obayan Emmanuel Olu home"><img src="assets/brand-logo.svg" alt="Obayan Emmanuel Olu — Living a Leading Life" /></a>
+      <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('overview', this)">Home</button>
+        <button class="tab-btn" onclick="switchTab('books', this)">Books & Store</button>
+        <button class="tab-btn" onclick="switchTab('apps', this)">Apps & Tools</button>
+        <button class="tab-btn" onclick="switchTab('media', this)">Watch & Listen</button>
+        <button class="tab-btn" onclick="switchTab('grem-ai', this)">✨ Grem-ai</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- TAB 1: HOME / OVERVIEW -->
+    <div id="view-overview" class="view active">
+      <div class="page-art"><img src="assets/home-banner.webp" alt="Obayan Emmanuel Olu — Living a Leading Life" fetchpriority="high"></div>
+      <div class="hero">
+        <img class="avatar" src="assets/obayan-emmanuel-olu-portrait.webp" alt="Portrait of Obayan Emmanuel Olu" />
+        <div class="hero-info">
+          <div class="eyebrow">LIVING A LEADING LIFE</div>
+          <h1>Obayan Emmanuel Olu</h1>
+          <div class="pillars">FAITH · PURPOSE · LEADERSHIP · TRANSFORMATION</div>
+          <p>Author, teacher, and creator building media, books, digital resources, and practical tools.</p>
+          <div class="tagline-banner">Together, building a better and greater tomorrow.</div>
+
+          <div class="link-groups">
+            <div class="link-group">
+              <div class="link-group-title">Connect with Emmanuel</div>
+              <div class="socials">
+                <a class="pill" href="https://www.facebook.com/obayan.emmanueloluwabunmi" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a class="pill" href="https://www.instagram.com/iamemmy4christ/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="pill" href="https://www.linkedin.com/in/iamemmy1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
+
+            <div class="link-group">
+              <div class="link-group-title">Watch and learn</div>
+              <div class="socials">
+                <a class="pill" href="https://www.youtube.com/@ObayanEmmanuelOlu" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a class="pill" href="https://school-of-personal-transformation.mixlr.com/" target="_blank" rel="noopener noreferrer">Mixlr</a>
+              </div>
+            </div>
+
+            <div class="link-group">
+              <div class="link-group-title">Books and resources</div>
+              <div class="socials">
+                <a class="pill" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">Amazon Author</a>
+                <a class="pill" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">Selar Store</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Bible Verse, Devotionals & Inspirational Posts -->
+      <div class="home-panel">
+        <div class="section-header" style="margin-bottom: 0.5rem;">
+          <div>
+            <span class="badge">OPEN SCRIPTURE & DEVOTIONALS</span>
+            <h2>Daily Bible Verse & Inspirational Feed</h2>
+          </div>
+          <div class="btn-row">
+            <input id="verse-lookup-input" class="tool-input" style="max-width: 190px;" type="text" placeholder="e.g., Psalm 23:1 or John 3:16" onkeydown="if(event.key==='Enter') loadBibleVerse()" />
+            <button class="btn btn-outline" onclick="loadBibleVerse()">Fetch Verse</button>
+            <button class="btn btn-outline" onclick="loadRandomVerse()">Random Verse</button>
+          </div>
+        </div>
+
+        <div class="verse-box">
+          <div id="daily-verse-ref" class="verse-ref">Loading scripture...</div>
+          <div id="daily-verse-text" style="color: var(--text); font-size: 0.98rem;">Fetching from free open Bible API...</div>
+        </div>
+
+        <h3 style="margin-bottom: 0.25rem;">Create a Devotional or Inspirational Post</h3>
+        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 0.5rem;">Publish a daily devotional, leadership reflection, or encouragement note to your home feed (saved locally in your browser with one-click copy).</p>
+
+        <div class="devotional-form">
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <input id="post-title" class="tool-input" type="text" placeholder="Post title (e.g., Morning Devotional: Leading with Purpose)" />
+            <input id="post-verse" class="tool-input" style="max-width: 220px;" type="text" placeholder="Scripture reference (optional)" />
+          </div>
+          <textarea id="post-body" placeholder="Write your devotional message, prayer note, or inspirational post here..."></textarea>
+          <div class="btn-row">
+            <button class="btn" onclick="publishDevotionalPost()">Publish Post</button>
+            <button class="btn btn-outline" onclick="draftDevotionalWithGremAi()">Ask Grem-ai to Draft Devotional</button>
+          </div>
+        </div>
+
+        <div id="devotional-posts-list" class="posts-list"></div>
+      </div>
+
+      <div class="section-header">
+        <h2>Core Pillars & Destinations</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge">BOOKS & RESOURCES</span>
+            <h3>Amazon Author & Selar Store</h3>
+            <p>Explore published books on Amazon Author and digital resources, templates, and guides on Selar.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">Amazon Author</a>
+            <a class="btn btn-outline" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">Selar Store</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">WATCH & LEARN</span>
+            <h3>YouTube & School of Personal Transformation</h3>
+            <p>Watch teaching and transformation videos on YouTube (@ObayanEmmanuelOlu) and tune in on Mixlr.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.youtube.com/@ObayanEmmanuelOlu" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+            <a class="btn btn-outline" href="https://school-of-personal-transformation.mixlr.com/" target="_blank" rel="noopener noreferrer">Mixlr Audio</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">VOICE + LOCAL KB AI</span>
+            <h3>Chat with Grem-ai</h3>
+            <p>Voice-enabled assistant grounded in shared brand records, active page context, and your saved local notes.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="switchTab('grem-ai', document.querySelectorAll('.tab-btn')[4])">Open Grem-ai</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Capture: Web3Forms (Primary) + Substack (Alternative) -->
+      <div class="newsletter">
+        <div style="flex: 1; min-width: 240px;">
+          <h3>Join the Living a Leading Life List</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">Receive new devotionals, books, teachings, and resources. Choose direct inbox delivery via Web3Forms or open Substack.</p>
+        </div>
+
+        <div class="newsletter-forms">
+          <form id="newsletter-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="19bf597a-0584-4db3-9f6e-6fee539eff7a" />
+            <input type="hidden" name="subject" value="New Living a Leading Life Newsletter Signup" />
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+            <div class="newsletter-form-row" style="width: 100%;">
+              <input class="tool-input" type="email" name="email" placeholder="you@example.com" required />
+              <button id="newsletter-submit-btn" class="btn" type="submit">Subscribe</button>
+            </div>
+            <div id="newsletter-status" style="width: 100%; font-size: 0.85rem; margin-top: 0.35rem; color: var(--muted);"></div>
+          </form>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+            Alternative platform for larger lists:
+            <a href="https://substack.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: 600;">Open Substack →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BOOKS & STORE -->
+    <div id="view-books" class="view">
+      <div class="page-art"><img src="assets/books-store-banner.webp" alt="Books and Store — ideas that inspire and words that transform"></div>
+      <div class="section-header">
+        <h2>Books & Digital Resources</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge">AUTHOR PAGE</span>
+            <h3>Obayan Emmanuel Olu on Amazon</h3>
+            <p>Browse print and Kindle titles from your official Amazon Author page.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/author/obayanemmanuelolu" target="_blank" rel="noopener noreferrer">Visit Amazon Author</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">DIGITAL STOREFRONT</span>
+            <h3>Selar Digital Products & Guides</h3>
+            <p>Access digital products, guides, and creative resources directly through Selar.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://selar.com/2st3pm6843" target="_blank" rel="noopener noreferrer">Visit Selar Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: APPS & TOOLS -->
+    <div id="view-apps" class="view">
+      <div class="page-art"><img src="assets/pps-tools-banner.webp" alt="PPS and Tools — turn knowledge into meaningful action"></div>
+      <div class="section-header">
+        <h2>Interactive Apps & Tools</h2>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div>
+          <span class="badge">BUILT-IN LIVE TOOL</span>
+          <h3>Grem-ai Hook Generator</h3>
+          <p>Enter any topic below and generate 3 hooks for teachings, devotionals, videos, or book chapters.</p>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            <input id="hook-topic" class="tool-input" type="text" placeholder="e.g., Leading with purpose in changing times..." onkeydown="if(event.key==='Enter') generateHooks()" />
+            <button class="btn" onclick="generateHooks()">Generate Hooks</button>
+          </div>
+          <div id="hook-output" style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; color: var(--muted); font-size: 0.92rem; white-space: pre-wrap;">Your generated hooks will appear here...</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge">AUDIO BROADCAST</span>
+            <h3>School of Personal Transformation (Mixlr)</h3>
+            <p>Listen to live broadcasts and sessions from the School of Personal Transformation.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://school-of-personal-transformation.mixlr.com/" target="_blank" rel="noopener noreferrer">Open Mixlr</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="badge">OPEN SOURCE</span>
+            <h3>GitHub Profile & Code</h3>
+            <p>Explore repositories and web experiments on GitHub.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="https://github.com/obayanemmanuel" target="_blank" rel="noopener noreferrer">View GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: WATCH & LISTEN -->
+    <div id="view-media" class="view">
+      <div class="page-art"><img src="assets/watch-listen-banner.webp" alt="Watch and Listen — insight to watch, wisdom to carry"></div>
+      <div class="section-header">
+        <h2>LIVING A LEADING LIFE · @ObayanEmmanuelOlu</h2>
+      </div>
+      <div class="page-art"><img src="assets/Emmanuel Olu YouTube Brand Banner(1).png" alt="Obayan Emmanuel Olu — Living a Leading Life YouTube brand identity" loading="lazy"></div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3 style="margin-bottom: 0.5rem;">Official YouTube Channel & Mixlr</h3>
+        <p style="margin-bottom: 1rem;">Visit your YouTube channel directly or launch School of Personal Transformation on Mixlr.</p>
+        <div class="btn-row" style="margin-bottom: 1.25rem;">
+          <a class="btn" href="https://www.youtube.com/@ObayanEmmanuelOlu" target="_blank" rel="noopener noreferrer">Watch on YouTube (@ObayanEmmanuelOlu)</a>
+          <a class="btn btn-outline" href="https://school-of-personal-transformation.mixlr.com/" target="_blank" rel="noopener noreferrer">Listen on Mixlr</a>
+        </div>
+        <div class="video-box">
+          <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=ObayanEmmanuelOlu" title="Living a Leading Life YouTube Channel" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: GREM-AI -->
+    <div id="view-grem-ai" class="view">
+      <div class="page-art"><img src="assets/grem-ai-banner.webp" alt="Grem-AI — ask better questions and unlock new possibilities"></div>
+      <div class="section-header">
+        <h2>Grem-ai Studio</h2>
+        <span id="grem-status" style="color: var(--muted); font-size: 0.85rem;">Status: Ready (Shared KB + Local KB & Voice Ready)</span>
+      </div>
+
+      <!-- Persistent Book Memory & Alternative Local Knowledge Base Drawer -->
+      <div id="memory-panel" class="memory-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <strong style="color: var(--accent);">📖 Book Memory & Alternative Local Knowledge Base</strong>
+          <span style="font-size: 0.8rem; color: var(--muted);">Stored locally in your browser or imported from a local .txt / .md / .json file</span>
+        </div>
+
+        <div class="btn-row" style="margin-top: 0.65rem;">
+          <label class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; cursor: pointer;">
+            Import Local File (.txt / .md / .json)
+            <input id="local-kb-file" type="file" accept=".txt,.md,.json,text/plain,text/markdown,application/json" style="display: none;" onchange="importLocalKnowledgeFile(event)" />
+          </label>
+          <button class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="downloadLocalKnowledge()">Export Local KB (.json)</button>
+        </div>
+
+        <textarea id="book-memory-input" placeholder="Paste your book outlines, character notes, teaching transcripts, or local JSON/Markdown knowledge records here... Grem-ai uses this as local grounding context."></textarea>
+        <div class="btn-row">
+          <button class="btn" style="padding: 0.4rem 0.85rem; font-size: 0.84rem;" onclick="saveBookMemory()">Save Local KB</button>
+          <button class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.84rem;" onclick="exportChatNotes()">Export Chat (.txt)</button>
+          <button class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.84rem;" onclick="toggleMemoryPanel()">Hide</button>
+        </div>
+      </div>
+
+      <div class="chat-container">
+        <div class="chat-header">
+          <strong>🤖 Grem-ai</strong>
+          <div class="chat-actions">
+            <button id="toggle-voice-btn" class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="toggleVoiceReply()">🔊 Voice Reply: OFF</button>
+            <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="toggleMemoryPanel()">📖 Local KB & Memory</button>
+            <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="clearChat()">Clear Chat</button>
+          </div>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <!-- Starter Prompt Chips -->
+        <div id="grem-starter-chips" class="starter-chips">
+          <button type="button" class="btn btn-outline" style="font-size: 0.78rem; padding: 0.35rem 0.72rem;" onclick="sendStarterPrompt('Tell me about Living a Leading Life and Obayan Emmanuel Olu’s mission.')">✨ About the Brand</button>
+          <button type="button" class="btn btn-outline" style="font-size: 0.78rem; padding: 0.35rem 0.72rem;" onclick="sendStarterPrompt('Where can I find Obayan Emmanuel Olu’s books, YouTube channel, and audio teachings?')">📚 Books & Channels</button>
+          <button type="button" class="btn btn-outline" style="font-size: 0.78rem; padding: 0.35rem 0.72rem;" onclick="sendStarterPrompt('Write a short, encouraging devotional based on today’s displayed Bible verse on this page.')">📖 Devotional from Today’s Verse</button>
+          <button type="button" class="btn btn-outline" style="font-size: 0.78rem; padding: 0.35rem 0.72rem;" onclick="sendStarterPrompt('Give me 3 practical leadership habits to grow my influence this week.')">🧭 Leadership Habits</button>
+        </div>
+
+        <div class="chat-input-row">
+          <button id="mic-btn" class="btn btn-outline" style="padding: 0.65rem 0.8rem;" title="Tap to speak (requires HTTPS & mic permission)" onclick="toggleMicInput()">🎤</button>
+          <input id="chat-input" type="text" placeholder="Ask Grem-ai about your local KB, draft a book section or devotional, or tap 🎤..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">OBAYAN EMMANUEL OLU <span>·</span> LIVING A LEADING LIFE</div>
+    <p>Faith · Purpose · Leadership · Transformation</p>
+    <small>Together, building a better and greater tomorrow.</small>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Preview</h3>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://grem-ai.obayanemmanuel0.workers.dev";
+    const STORAGE_HISTORY_KEY = "grem_ai_chat_history_v3";
+    const STORAGE_MEMORY_KEY = "grem_ai_local_kb_v1";
+    const STORAGE_POSTS_KEY = "grem_ai_devotional_posts_v1";
+
+    // Web research stays OFF by default to protect free-tier quota
+    const WEB_SEARCH_ENABLED = false;
+
+    let voiceReplyEnabled = false;
+    let chatHistory = [];
+    let devotionalPosts = [];
+    let recognition = null;
+    let isListening = false;
+    let sharedBrandKB = "";
+
+    const SAMPLE_VERSES = [
+      "Psalm 23:1",
+      "Proverbs 3:5-6",
+      "Joshua 1:9",
+      "Isaiah 41:10",
+      "Philippians 4:6-7",
+      "Romans 8:28",
+      "Matthew 11:28"
+    ];
+
+    // Expanded Prompt Modes for Task-Specific Intelligence
+    const PROMPT_MODES = {
+      chat: `MODE: CONVERSATIONAL GUIDE & BRAND ASSISTANT
+- Answer warmly, clearly, and concisely in plain text (no ** or * asterisks).
+- Use the Official Brand Knowledge Base and Local Knowledge Base first whenever the user asks about Obayan Emmanuel Olu, Living a Leading Life, books, teachings, channels, or saved notes.
+- When Live Google Search results are available, weave in up-to-date facts naturally and rely on retrieved sources rather than guessing current events or live numbers.
+- If a question asks for personal medical, legal, or financial/trading advice, give general educational framing and encourage consulting a qualified professional.`,
+
+      devotional: `MODE: DEVOTIONAL & INSPIRATIONAL WRITER
+- Write an encouraging, scripture-rooted reflection aligned with Faith, Purpose, Leadership, and Transformation.
+- Keep it focused, clear, and uplifting (around 120–180 words) with: (1) Scripture insight, (2) Practical life/leadership application, and (3) A brief closing prayer.
+- Never invent Bible verse wording—quote or paraphrase faithfully from the provided scripture context or well-known passage, and write in plain text without ** or * asterisks.`,
+
+      hooks: `MODE: HOOK & TEACHING GENERATOR
+- Produce 3 distinct, high-clarity hooks numbered 1 to 3 tailored to teachings, devotionals, videos, or book chapters.
+- Anchor each hook in at least one pillar (Faith, Purpose, Leadership, Transformation) without sounding salesy or cliché.
+- Write in plain text without ** or * asterisks.`,
+
+      book_assistant: `MODE: BOOK & WRITING COLLABORATOR
+- Act as a thoughtful editorial and structure partner for Obayan Emmanuel Olu's writing and teaching materials.
+- Ground outlines, chapter ideas, and summaries in the Local Knowledge Base & Book Memory Vault first.
+- Clearly label any suggested examples or frameworks as suggestions rather than existing facts from the user's manuscript.`
+    };
+
+    // Expanded Grounding Persona & Anti-Hallucination Rules
+    const BASE_SYSTEM_PERSONA = `You are Grem-ai, the official AI assistant for Obayan Emmanuel Olu and the Living a Leading Life brand (Faith · Purpose · Leadership · Transformation).
+
+CORE GROUNDING & ANTI-HALLUCINATION RULES:
+1. Source Priority: Check (a) Official Brand Knowledge Base, (b) Visitor Local Knowledge Base & Book Memory, and (c) Active Page Context before answering questions about Obayan Emmanuel Olu, his books, YouTube (@ObayanEmmanuelOlu), Mixlr (School of Personal Transformation), Selar store, or current page content.
+2. Honesty About Gaps: Never invent book titles, quotes, statistics, URLs, or facts that are not present in your knowledge sources or search results. If something is not in the provided records, say so plainly and ask if the user wants to add it to their Local KB or turn on web search.
+3. Context Awareness: Note the visitor's Active Website Tab and Displayed Bible Verse when relevant, without forcing it into unrelated answers.
+4. Formatting Discipline: Write in clean plain text. Do not use Markdown asterisks (** or *) for bolding or bullet emphasis.`;
+
+    function detectPromptMode(text = "", explicitMode = "") {
+      if (explicitMode && PROMPT_MODES[explicitMode]) {
+        return explicitMode;
+      }
+      const lower = String(text || "").toLowerCase();
+      if (/\b(chapter|outline|manuscript|book draft|character|book section)\b/.test(lower)) {
+        return "book_assistant";
+      }
+      if (/\b(devotional|prayer|scripture|verse|meditation)\b/.test(lower)) {
+        return "devotional";
+      }
+      if (/\b(hook|hooks|headline|title ideas|opening line)\b/.test(lower)) {
+        return "hooks";
+      }
+      return "chat";
+    }
+
+    // Load shared assets/knowledge.json for all visitors
+    async function loadSharedKnowledge() {
+      try {
+        const res = await fetch("assets/knowledge.json", { cache: "no-cache" });
+        if (res.ok) {
+          const json = await res.json();
+          sharedBrandKB = JSON.stringify(json, null, 2).slice(0, 12000);
+        }
+      } catch (e) {
+        console.warn("Shared knowledge.json not loaded:", e);
+      }
+    }
+
+    // Capture live page context (active tab + displayed Bible verse)
+    function getLivePageContext() {
+      const activeTabBtn = document.querySelector(".tab-btn.active");
+      const activeTab = activeTabBtn ? activeTabBtn.textContent.trim() : "Home";
+      const verseRef = document.getElementById("daily-verse-ref")?.textContent?.trim() || "";
+      const verseText = document.getElementById("daily-verse-text")?.textContent?.trim() || "";
+      return `Active Website Tab: ${activeTab}\nDisplayed Bible Verse: ${verseRef} — ${verseText}`;
+    }
+
+    function buildSystemInstruction(options = {}) {
+      const modeKey = detectPromptMode(options.userText || "", options.mode || "");
+      const modeInstructions = PROMPT_MODES[modeKey] || PROMPT_MODES.chat;
+      const savedMemory = (localStorage.getItem(STORAGE_MEMORY_KEY) || "").trim();
+
+      const parts = [
+        BASE_SYSTEM_PERSONA,
+        `\n=== CURRENT TASK INSTRUCTION ===\n${modeInstructions}\n=== END TASK INSTRUCTION ===`,
+        `\n=== ACTIVE PAGE CONTEXT ===\n${getLivePageContext()}\n=== END ACTIVE PAGE CONTEXT ===`
+      ];
+
+      if (sharedBrandKB) {
+        parts.push(`\n=== OFFICIAL BRAND KNOWLEDGE BASE (SHARED) ===\n${sharedBrandKB}\n=== END OFFICIAL BRAND KNOWLEDGE BASE ===`);
+      }
+
+      if (savedMemory) {
+        parts.push(`\n=== LOCAL KNOWLEDGE BASE & BOOK MEMORY ===\n${savedMemory.slice(0, 12000)}\n=== END LOCAL KNOWLEDGE BASE ===`);
+      }
+
+      return parts.join("\n");
+    }
+
+    function sendStarterPrompt(promptText) {
+      const input = document.getElementById("chat-input");
+      if (!input) return;
+      input.value = promptText;
+      sendChat();
+    }
+
+    function switchTab(tabName, btnElement) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      if (btnElement) btnElement.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+      document.getElementById('modal-body').innerHTML = '';
+    }
+
+    function setGremStatus(text, isError = false) {
+      const el = document.getElementById('grem-status');
+      el.innerText = text;
+      el.style.color = isError ? '#f87171' : '#38bdf8';
+    }
+
+    // Open Bible API (bible-api.com - free, no key required)
+    async function loadBibleVerse(customRef = null) {
+      const inputVal = (customRef || document.getElementById('verse-lookup-input').value || "Psalm 23:1").trim();
+      const refEl = document.getElementById('daily-verse-ref');
+      const textEl = document.getElementById('daily-verse-text');
+
+      refEl.innerText = "Loading verse...";
+      textEl.innerText = "Fetching from free open scripture data...";
+
+      try {
+        const encoded = encodeURIComponent(inputVal);
+        const res = await fetch(`https://bible-api.com/${encoded}?translation=web`);
+        const data = await res.json();
+        if (!res.ok || !data.text) {
+          throw new Error(data.error || "Could not find that verse reference.");
+        }
+        refEl.innerText = `${data.reference} (${data.translation_name || "World English Bible"})`;
+        textEl.innerText = `"${data.text.trim()}"`;
+      } catch (err) {
+        refEl.innerText = "Verse Lookup Notice";
+        textEl.innerText = `Couldn't load "${inputVal}" (${err.message}). Try a reference like "Psalm 23:1" or "Proverbs 3:5-6".`;
+      }
+    }
+
+    function loadRandomVerse() {
+      const pick = SAMPLE_VERSES[Math.floor(Math.random() * SAMPLE_VERSES.length)];
+      document.getElementById('verse-lookup-input').value = pick;
+      loadBibleVerse(pick);
+    }
+
+    // Devotional & Inspirational Posts (saved locally in browser)
+    function renderDevotionalPosts() {
+      const listEl = document.getElementById('devotional-posts-list');
+      if (!devotionalPosts.length) {
+        listEl.innerHTML = `<div class="post-item" style="color: var(--muted); font-size: 0.9rem;">No devotionals or inspirational posts published yet. Write one above or ask Grem-ai to draft one.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = devotionalPosts.map((post, idx) => `
+        <div class="post-item">
+          <div class="post-meta">
+            <span><strong>${escapeHtml(post.title)}</strong>${post.verse ? ` • <span style="color: var(--accent);">${escapeHtml(post.verse)}</span>` : ""}</span>
+            <span>${escapeHtml(post.date)}</span>
+          </div>
+          <p style="color: var(--text); font-size: 0.92rem; margin-bottom: 0.65rem; white-space: pre-wrap;">${escapeHtml(post.body)}</p>
+          <div class="btn-row">
+            <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;" onclick="copyPost(${idx})">Copy Text</button>
+            <button class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.78rem;" onclick="deletePost(${idx})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function publishDevotionalPost() {
+      const title = document.getElementById('post-title').value.trim();
+      const verse = document.getElementById('post-verse').value.trim();
+      const body = document.getElementById('post-body').value.trim();
+
+      if (!body) {
+        alert("Please write your devotional or inspirational message first.");
+        return;
+      }
+
+      const newPost = {
+        title: title || "Daily Devotional & Reflection",
+        verse,
+        body,
+        date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
+      };
+
+      devotionalPosts.unshift(newPost);
+      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(devotionalPosts.slice(0, 50)));
+
+      document.getElementById('post-title').value = "";
+      document.getElementById('post-verse').value = "";
+      document.getElementById('post-body').value = "";
+      renderDevotionalPosts();
+    }
+
+    function copyPost(index) {
+      const p = devotionalPosts[index];
+      if (!p) return;
+      const formatted = `${p.title}${p.verse ? ` (${p.verse})` : ""}\n\n${p.body}`;
+      navigator.clipboard?.writeText(formatted);
+    }
+
+    function deletePost(index) {
+      devotionalPosts.splice(index, 1);
+      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(devotionalPosts));
+      renderDevotionalPosts();
+    }
+
+    async function draftDevotionalWithGremAi() {
+      const verseRef = document.getElementById('post-verse').value.trim() || document.getElementById('daily-verse-ref').innerText;
+      const bodyEl = document.getElementById('post-body');
+      const titleEl = document.getElementById('post-title');
+
+      const prevText = bodyEl.value;
+      bodyEl.value = "Grem-ai is drafting a short devotional reflection...";
+
+      try {
+        const prompt = `Write a short, uplifting daily devotional inspired by "${verseRef}" aligned with Faith, Purpose, Leadership, and Transformation.`;
+        const data = await callGremWorker({
+          prompt,
+          systemInstruction: buildSystemInstruction({ userText: prompt, mode: "devotional" }),
+          useSearch: false,
+        });
+        if (!titleEl.value.trim()) {
+          titleEl.value = `Devotional: ${verseRef}`;
+        }
+        bodyEl.value = formatAiText(data.reply).replace(/<\/?strong>/g, "");
+      } catch (err) {
+        bodyEl.value = prevText;
+        alert(`Could not draft devotional: ${err.message}`);
+      }
+    }
+
+    // Spoken Voice Replies
+    function toggleVoiceReply() {
+      voiceReplyEnabled = !voiceReplyEnabled;
+      const btn = document.getElementById('toggle-voice-btn');
+      if (voiceReplyEnabled) {
+        btn.innerText = "🔊 Voice Reply: ON";
+        btn.className = "btn btn-active-toggle";
+      } else {
+        btn.innerText = "🔊 Voice Reply: OFF";
+        btn.className = "btn btn-outline";
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!voiceReplyEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = String(text || "").replace(/\*\*/g, "");
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.rate = 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Hardened Microphone Speech-to-Text
+    async function toggleMicInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        setGremStatus("Status: Speech-to-text not supported in this browser (use Chrome, Edge, or Safari)", true);
+        return;
+      }
+
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch (_) {}
+        return;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(track => track.stop());
+        } catch (permErr) {
+          setGremStatus(`Status: Microphone access blocked (${permErr.name || permErr.message}). Allow mic permission in browser settings.`, true);
+          return;
+        }
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = navigator.language || 'en-US';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      const micBtn = document.getElementById('mic-btn');
+      const input = document.getElementById('chat-input');
+      let finalTranscript = "";
+
+      recognition.onstart = () => {
+        isListening = true;
+        finalTranscript = "";
+        micBtn.className = "btn btn-recording";
+        micBtn.innerText = "⏹️";
+        setGremStatus("Status: Listening... speak clearly into your mic");
+      };
+
+      recognition.onresult = (event) => {
+        let interimTranscript = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript;
+          } else {
+            interimTranscript += transcript;
+          }
+        }
+        input.value = (finalTranscript || interimTranscript).trim();
+      };
+
+      recognition.onerror = (event) => {
+        const reason = event.error || "unknown";
+        let friendly = `Status: Speech-to-text error (${reason})`;
+        if (reason === "not-allowed") {
+          friendly = "Status: Mic permission denied. Check site permissions in your browser.";
+        } else if (reason === "no-speech") {
+          friendly = "Status: No speech detected. Tap 🎤 and speak closer to your mic.";
+        } else if (reason === "network") {
+          friendly = "Status: Speech recognition network error. Check internet or try Chrome/Safari.";
+        } else if (reason === "audio-capture") {
+          friendly = "Status: No working microphone detected on this device.";
+        }
+        setGremStatus(friendly, true);
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.className = "btn btn-outline";
+        micBtn.innerText = "🎤";
+        const spokenText = input.value.trim();
+        if (spokenText) {
+          setGremStatus("Status: Voice captured — sending to Grem-ai...");
+          sendChat();
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (startErr) {
+        isListening = false;
+        micBtn.className = "btn btn-outline";
+        micBtn.innerText = "🎤";
+        setGremStatus(`Status: Could not start mic (${startErr.message})`, true);
+      }
+    }
+
+    // Book Memory & Alternative Local Knowledge Base
+    function toggleMemoryPanel() {
+      document.getElementById('memory-panel').classList.toggle('open');
+    }
+
+    function saveBookMemory() {
+      const val = document.getElementById('book-memory-input').value;
+      localStorage.setItem(STORAGE_MEMORY_KEY, val);
+      setGremStatus("Status: Local KB & Book Memory saved!");
+    }
+
+    function importLocalKnowledgeFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let content = String(reader.result || "");
+        if (file.name.toLowerCase().endsWith(".json")) {
+          try {
+            const parsed = JSON.parse(content);
+            content = JSON.stringify(parsed, null, 2);
+          } catch (_) {
+            // Keep raw text if JSON formatting is custom
+          }
+        }
+        const textarea = document.getElementById('book-memory-input');
+        const separator = textarea.value.trim() ? "\n\n---\n\n" : "";
+        textarea.value = `${textarea.value.trim()}${separator}[Imported File: ${file.name}]\n${content}`;
+        saveBookMemory();
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function downloadLocalKnowledge() {
+      const content = document.getElementById('book-memory-input').value || "";
+      const payload = JSON.stringify({
+        brand: "Living a Leading Life",
+        author: "Obayan Emmanuel Olu",
+        exported_at: new Date().toISOString(),
+        knowledge_base: content,
+      }, null, 2);
+      const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "grem-ai-local-kb.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportChatNotes() {
+      if (!chatHistory.length) {
+        setGremStatus("Status: Nothing in chat to export yet", true);
+        return;
+      }
+      const lines = chatHistory.map(m => `${m.role === 'user' ? 'YOU' : 'GREM-AI'}:\n${m.text}\n`);
+      const blob = new Blob([lines.join("\n---\n\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "grem-ai-notes.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveHistory() {
+      const trimmed = chatHistory.slice(-12);
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(trimmed));
+    }
+
+    function renderChatHistory() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = "";
+      if (chatHistory.length === 0) {
+        box.innerHTML = `<div class="msg ai">Hello! I'm Grem-ai for Living a Leading Life. Tap one of the starter prompts below, open 📖 Local KB & Memory, or tap 🎤 to speak.</div>`;
+        return;
+      }
+      for (const item of chatHistory) {
+        if (item.role === 'user') {
+          box.innerHTML += `<div class="msg user">${escapeHtml(item.text)}</div>`;
+        } else {
+          box.innerHTML += `<div class="msg ai">${formatAiText(item.text)}</div>`;
+        }
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function callGremWorker(payload) {
+      const useSearch = typeof payload.useSearch === "boolean" ? payload.useSearch : WEB_SEARCH_ENABLED;
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, useSearch }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status} from Cloudflare Worker`);
+      }
+      if (data.error) {
+        throw new Error(data.error);
+      }
+      if (!data.reply) {
+        throw new Error("Worker responded, but returned an empty reply.");
+      }
+      return data;
+    }
+
+    async function sendChat() {
+      const input = document.getElementById('chat-input');
+      const box = document.getElementById('chat-messages');
+      const text = input.value.trim();
+      if (!text) return;
+
+      chatHistory.push({ role: 'user', text });
+      saveHistory();
+      renderChatHistory();
+      input.value = '';
+
+      const loadingId = 'msg-' + Date.now();
+      box.innerHTML += `<div id="${loadingId}" class="msg ai">Grem-ai is thinking...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const geminiContents = chatHistory.slice(-6).map(turn => ({
+          role: turn.role === 'user' ? 'user' : 'model',
+          parts: [{ text: turn.text }],
+        }));
+
+        const data = await callGremWorker({
+          contents: geminiContents,
+          systemInstruction: buildSystemInstruction({ userText: text }),
+          useSearch: WEB_SEARCH_ENABLED,
+        });
+
+        let finalReply = data.reply;
+        if (Array.isArray(data.sources) && data.sources.length > 0) {
+          const sourceLines = data.sources
+            .map(s => `• ${s.title || s.url}: ${s.url}`)
+            .join("\n");
+          finalReply += `\n\nSources:\n${sourceLines}`;
+        }
+
+        chatHistory.push({
+          role: 'model',
+          text: finalReply,
+        });
+        saveHistory();
+        renderChatHistory();
+        setGremStatus("Status: Connected (Grounded Mode + Shared KB + Page Context active)");
+        speakText(data.reply);
+      } catch (err) {
+        console.error(err);
+        setGremStatus("Status: Error", true);
+        const loadingEl = document.getElementById(loadingId);
+        if (loadingEl) {
+          loadingEl.innerText = `Grem-ai couldn't reply yet: ${err.message}`;
+        }
+      }
+    }
+
+    function clearChat() {
+      chatHistory = [];
+      localStorage.removeItem(STORAGE_HISTORY_KEY);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      renderChatHistory();
+      setGremStatus("Status: Conversation cleared (Shared KB & Local KB kept)");
+    }
+
+    async function generateHooks() {
+      const topic = document.getElementById('hook-topic').value.trim();
+      const output = document.getElementById('hook-output');
+      if (!topic) {
+        output.innerText = "Please enter a topic first!";
+        return;
+      }
+      output.style.color = "var(--muted)";
+      output.innerText = "Grem-ai is generating 3 hooks...";
+      try {
+        const prompt = `Generate 3 hooks for Living a Leading Life about: "${topic}".`;
+        const data = await callGremWorker({
+          prompt,
+          systemInstruction: buildSystemInstruction({ userText: prompt, mode: "hooks" }),
+          useSearch: false,
+        });
+        output.style.color = "var(--text)";
+        output.innerHTML = formatAiText(data.reply);
+      } catch (err) {
+        console.error(err);
+        output.style.color = "#f87171";
+        output.innerText = `Hook Generator error: ${err.message}`;
+      }
+    }
+
+    // Error-handled Ajax submission for Web3Forms newsletter form
+    (function setupNewsletterForm() {
+      const form = document.getElementById("newsletter-form");
+      const statusEl = document.getElementById("newsletter-status");
+      const btnEl = document.getElementById("newsletter-submit-btn");
+      if (!form || !statusEl || !btnEl) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const keyInput = form.querySelector('input[name="access_key"]');
+        const accessKey = (keyInput?.value || "").trim();
+
+        if (!accessKey) {
+          statusEl.style.color = "#f87171";
+          statusEl.innerText = "Setup needed: Web3Forms access key is missing.";
+          return;
+        }
+
+        btnEl.disabled = true;
+        btnEl.innerText = "Sending...";
+        statusEl.style.color = "#9ca3af";
+        statusEl.innerText = "Submitting your subscription...";
+
+        try {
+          const formData = new FormData(form);
+          const payload = Object.fromEntries(formData.entries());
+
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success) {
+            statusEl.style.color = "#34d399";
+            statusEl.innerText = "Subscribed! Check your inbox for confirmation.";
+            form.reset();
+          } else {
+            throw new Error(data.message || `Submission failed (HTTP ${res.status})`);
+          }
+        } catch (err) {
+          statusEl.style.color = "#f87171";
+          statusEl.innerText = `Could not subscribe: ${err.message}`;
+        } finally {
+          btnEl.disabled = false;
+          btnEl.innerText = "Subscribe";
+        }
+      });
+    })();
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function formatAiText(str) {
+      const safe = escapeHtml(String(str || ""));
+      return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSharedKnowledge();
+      document.getElementById('book-memory-input').value = localStorage.getItem(STORAGE_MEMORY_KEY) || "";
+
+      try {
+        const savedHistory = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+        if (Array.isArray(savedHistory)) chatHistory = savedHistory;
+      } catch (_) {
+        chatHistory = [];
+      }
+      renderChatHistory();
+
+      try {
+        const savedPosts = JSON.parse(localStorage.getItem(STORAGE_POSTS_KEY) || "[]");
+        if (Array.isArray(savedPosts)) devotionalPosts = savedPosts;
+      } catch (_) {
+        devotionalPosts = [];
+      }
+      renderDevotionalPosts();
+
+      loadBibleVerse("Psalm 23:1");
+    });
+  </script>
+</body>
+</html>
