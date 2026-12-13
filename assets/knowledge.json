@@ -65,11 +65,11 @@
       "url": "https://www.youtube.com/@ObayanEmmanuelOlu",
       "focus": "Video teachings, leadership insights, and personal transformation messages."
     },
-    "mixlr": {
+    "YouTube": {
       "station_name": "School of Personal Transformation",
-      "url": "https://school-of-personal-transformation.mixlr.com/",
+      "url": "https://school-of-personal-transformation.YouTube.com/",
       "focus": "Live audio broadcasts, teachings, prayer sessions, and transformation gatherings.",
-      "schedule_note": "Check the Mixlr channel or announcements for live broadcast times."
+      "schedule_note": "Check the YouTube channel or announcements for live broadcast times."
     },
     "community_and_newsletter": {
       "newsletter": "Living a Leading Life List (via website Home tab)",
@@ -83,6 +83,6 @@
   "catalog_rules_for_ai": [
     "Only state specific book titles, course names, or prices if explicitly listed in catalog or items above.",
     "If a visitor asks for a book or course recommendation and an exact title is not listed yet, recommend the relevant pillar and direct them to Amazon Author or the Selar Store without inventing book titles.",
-    "Distinguish clearly between books (Amazon Author), digital courses/guides/tools (Selar Store), and ministry teachings/audio (YouTube @ObayanEmmanuelOlu and Mixlr School of Personal Transformation)."
+    "Distinguish clearly between books (Amazon Author), digital courses/guides/tools (Selar Store), and ministry teachings/audio (YouTube @ObayanEmmanuelOlu and YouTube School of Personal Transformation)."
   ]
 }

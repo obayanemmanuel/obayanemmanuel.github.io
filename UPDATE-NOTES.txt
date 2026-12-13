@@ -11,6 +11,17 @@ Seven priorities addressed:
 6. Grem-AI: clearer onboarding copy, accessible conversation announcements, and improved mobile chat layout. Existing AI service configuration remains unchanged.
 7. SEO & discoverability: improved description, canonical URL, Open Graph/Twitter sharing metadata, and Person structured data.
 
-Important: This is a static-site code update. It does not verify or change third-party service credentials, Cloudflare Worker settings, Web3Forms settings, YouTube/Mixlr availability, or the actual contents/prices of external storefronts. Those must be tested after deployment.
+Important: This is a static-site code update. It does not verify or change third-party service credentials, Cloudflare Worker settings, Web3Forms settings, YouTube availability, or the actual contents/prices of external storefronts. Those must be tested after deployment.
 
 INSTALLATION: Upload the CONTENTS of this folder to the root of the GitHub Pages repository and commit the changes. Do not upload this ZIP file itself.
+
+
+Additional update: Removed the obsolete audio-platform links, connected the Watch & Learn video player to the channel uploads playlist, and corrected the YouTube brand artwork so the full image remains visible.
+
+
+WATCH & LEARN DISPLAY FIX (13 December 2026)
+- Strengthened the banner-specific CSS so the full 1536x1024 brand artwork keeps its natural aspect ratio.
+- Overrode the general fixed-height/cover treatment that could crop the portrait and banner text.
+- Added a stylesheet version query to reduce stale browser-cache problems after GitHub Pages deployment.
+- Confirmed the Watch & Learn embed uses the channel uploads playlist derived from the supplied channel ID (UCcI-t7uklJxOHcazODtpObg).
+- Confirmed no Mixlr references remain in the supplied website HTML.

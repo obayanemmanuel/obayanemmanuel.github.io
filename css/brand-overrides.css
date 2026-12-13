@@ -216,3 +216,23 @@ button, a { -webkit-tap-highlight-color:transparent; }
 .media-fallback { margin:.75rem 0 0; }
 .media-fallback a,.footer-links a { color:#edc875; text-decoration:underline; text-underline-offset:3px; }
 .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:.9rem; margin-top:.85rem; font-size:.9rem; }
+
+
+/* Watch & Learn identity banner: preserve the complete artwork on every screen.
+   The stronger selectors override the general 360px cover-crop rule above. */
+.page-art.youtube-brand-art {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible;
+}
+.page-art.youtube-brand-art img {
+  display:block;
+  width:min(100%, 900px);
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center;
+}
