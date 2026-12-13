@@ -25,3 +25,13 @@ WATCH & LEARN DISPLAY FIX (13 December 2026)
 - Added a stylesheet version query to reduce stale browser-cache problems after GitHub Pages deployment.
 - Confirmed the Watch & Learn embed uses the channel uploads playlist derived from the supplied channel ID (UCcI-t7uklJxOHcazODtpObg).
 - Confirmed no Mixlr references remain in the supplied website HTML.
+
+FOLLOW-UP REPAIR PACKAGE
+- Rebuilt Watch & Learn markup around the channel public uploads playlist.
+- Uses YouTube privacy-enhanced youtube-nocookie.com embed host.
+- Added direct channel Videos and uploads-playlist links as fallbacks.
+- Added a dedicated responsive 16:9 player container.
+- High-specificity #view-media CSS prevents global max-height/cover rules from cropping either Watch & Learn artwork.
+- Both Watch & Learn images retain intrinsic aspect ratios (height:auto; object-fit:contain).
+- Channel ID: UCcI-t7uklJxOHcazODtpObg; uploads playlist: UUcI-t7uklJxOHcazODtpObg.
+- YouTube embeds can still be blocked by browser privacy settings, network filtering, or individual video restrictions. Live deployment/browser testing is required.
